@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tariflar va Xizmatlar | Pearl ADS</title>
+  <title>Maxfiylik siyosati | Pearl ADS</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -121,7 +121,7 @@
     }
 
     /* ==========================================================================
-       SCROLL-TRIGGERED TOP HEADER ANIMATION
+       SCROLL-TRIGGERED TOP HEADER ANIMATION (Exact Match with Main Page)
        ========================================================================== */
     .site-header {
       position: fixed;
@@ -238,11 +238,13 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .header-legal-link:hover {
+    .header-legal-link:hover,
+    .header-legal-link.is-active {
       color: var(--ink-black);
     }
 
-    .header-legal-link:hover::after {
+    .header-legal-link:hover::after,
+    .header-legal-link.is-active::after {
       transform: scaleX(1);
       transform-origin: left;
     }
@@ -277,58 +279,18 @@
       box-shadow: 0 2px 0 var(--ink-black);
     }
 
-    /* Editorial Brutalist-Classic Card */
+    /* Editorial Card & Justified Legal Prose */
     .editorial-card {
       background-color: var(--bg-beige-elevated);
       border: 2px solid var(--ink-black);
       border-radius: 1.25rem;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .editorial-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 6px 6px 0px var(--ink-black);
-    }
-
-    /* FAQ Accordion */
-    .faq-item {
-      background-color: var(--bg-beige-elevated);
-      border: 2px solid var(--ink-black);
-      border-radius: 1.1rem;
-      overflow: hidden;
-      transition: box-shadow 0.2s ease;
-    }
-
-    .faq-item:hover {
-      box-shadow: 4px 4px 0px var(--ink-black);
-    }
-
-    /* ==========================================================================
-    MOBILE TARIFF COMPARISON CAROUSEL (Auto-scroll 5s + Swipe + Progress Bar)
-    ========================================================================== */
-    .tariff-carousel-track {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      gap: 1rem;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .tariff-carousel-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      scroll-snap-align: center;
-      scroll-snap-stop: always;
-    }
-
-    @keyframes tariffProgress {
-      from { width: 0%; }
-      to { width: 100%; }
-    }
-
-    .tariff-dot-progress {
-      animation: tariffProgress 5s linear forwards;
+    .legal-justified {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
     }
   </style>
 </head>
@@ -348,7 +310,7 @@
   <div class="paper-grain" aria-hidden="true"></div>
 
   <!-- ========================================================================
-       1. TOP NAVBAR (Blends at top; border + left logo + right START on scroll)
+       1. TOP NAVBAR (Same Scroll-Triggered Header as Main Landing Page)
        ======================================================================== -->
   <header id="main-header" class="site-header">
     <div class="header-inner">
@@ -368,7 +330,7 @@
       <!-- Right-side Legal Links + START button (Hidden at top, animates in on scroll) -->
       <div class="header-right-actions">
         <nav aria-label="Huquqiy havolalar" class="hidden sm:inline-flex items-center gap-4 md:gap-5">
-          <a href="/privacy/" class="header-legal-link">
+          <a href="/privacy/" class="header-legal-link is-active" aria-current="page">
             Maxfiylik siyosati
           </a>
           <span class="w-1 h-1 rounded-full bg-[#111111]/35" aria-hidden="true"></span>
@@ -381,21 +343,22 @@
           href="/authentication/"
           class="header-start-btn btn-ink px-5 py-2 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2"
         >
-          <span>BOSHLASH</span>
+          <span>START</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="pt-28 sm:pt-36 pb-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- ========================================================================
+       2. CENTERED PRIVACY POLICY CONTENT (Centered Titles + Justified Body)
+       ======================================================================== -->
+  <main class="pt-28 sm:pt-36 pb-20 sm:pb-28">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- ====================================================================
-           2. HERO / PAGE HEADER (Product Development + Ad Network Synergy)
-           ==================================================================== -->
-      <section class="mb-14 sm:mb-20">
-        <!-- Back to Home Pill -->
-        <div class="mb-6">
+      <!-- Centered Page Title & Metadata -->
+      <header class="text-center mb-12 sm:mb-16">
+        <div class="mb-6 flex justify-center">
           <a
             href="/index.html"
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-[#111111] bg-[#FAF7F0] font-mono text-xs font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-[#F5F1E8] transition-colors"
@@ -405,640 +368,119 @@
           </a>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div class="lg:col-span-8">
-            <h1 class="font-worn-display text-3xl sm:text-5xl md:text-6xl uppercase text-[#111111] leading-[1.03] mb-5">
-              Biznesingizni quramiz va mijoz olib kelamiz
-            </h1>
-            <p class="text-base sm:text-lg text-[#2A2824] max-w-2xl leading-relaxed">
-              Pearl ADS — bu shunchaki reklama tarmog‘i emas. Biz biznesingiz uchun zamonaviy <strong class="font-bold text-[#111111]">Telegram bot, veb-sayt va Telegram Mini App</strong> ishlab chiqamiz, hosting va texnik boshqaruvni o‘z zimmamizga olamiz hamda o‘z reklama tarmog‘imiz orqali tayyor mijozlar oqimini ulab beramiz.
-            </p>
-          </div>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#4A4741] mb-3 text-center">
+          HUQUQIY HUJJAT • OXIRGI YANGILANISH: 2026-YIL
+        </p>
 
-          <!-- 3-Pillar Ecosystem Summary Box -->
-          <div class="lg:col-span-4 rounded-2xl border-2 border-[#111111] bg-[#EBE4D5] p-5 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-widest text-[#4A4741] mb-3">
-              Bitta oylik obuna ichida:
-            </div>
-            <div class="space-y-2.5 text-sm font-semibold text-[#111111]">
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="bot" class="w-4 h-4 shrink-0"></i>
-                <span>Telegram Bot + Mini App + Veb-sayt</span>
-              </div>
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="server" class="w-4 h-4 shrink-0"></i>
-                <span>24/7 Hosting, domen va texnik nazorat</span>
-              </div>
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="zap" class="w-4 h-4 shrink-0"></i>
-                <span>Pearl ADS tarmog‘ida bepul reklama kreditlari</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        <h1 class="font-worn-display text-3xl sm:text-5xl uppercase text-[#111111] leading-[1.05] text-center mb-5">
+          Maxfiylik siyosati
+        </h1>
 
-      <!-- ====================================================================
-           3. THREE PAID TIER CARDS (BASIC, BLAZE, PRO)
-           ==================================================================== -->
-      <section aria-labelledby="paid-tiers-heading" class="mb-10 sm:mb-12">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-          <h2 id="paid-tiers-heading" class="font-worn-heading text-xl sm:text-2xl uppercase text-[#111111]">
-            Oylik tarif rejalari
+        <p class="text-sm sm:text-base text-[#2A2824] leading-relaxed legal-justified">
+          Ushbu Maxfiylik siyosati Pearl ADS platformasi (bundan buyon matnda — «Platforma», «Biz» yoki «Pearl ADS») tomonidan Markaziy Osiyo va O‘zbekiston hududida faoliyat yurituvchi reklama beruvchilar (Advertisers), nashriyotchilar hamda kontent yaratuvchilarning (Publishers) shaxsiy va texnik ma’lumotlarini qanday yig‘ish, saqlash, qayta ishlash va himoya qilish tartibini belgilaydi. Platformadan ro‘yxatdan o‘tish yoki undan foydalanish orqali siz ushbu siyosat shartlariga rozilik bildirasiz.
+        </p>
+      </header>
+
+      <!-- Policy Sections Container -->
+      <div class="space-y-8 sm:space-y-10">
+
+        <!-- SECTION 1 -->
+        <section class="editorial-card p-6 sm:p-9">
+          <h2 class="font-worn-heading text-lg sm:text-2xl uppercase text-[#111111] text-center mb-5">
+            1. Yig‘iladigan ma’lumotlar turlari
           </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-
-          <!-- ================================================================
-               TIER 1: BASIC (70,000 UZS / oyiga)
-               ================================================================ -->
-          <article class="editorial-card p-7 sm:p-8 flex flex-col justify-between bg-[#FAF7F0]">
-            <div>
-              <!-- Title & Tag -->
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-worn-display text-2xl sm:text-3xl uppercase text-[#111111]">
-                  Basic
-                </h3>
-                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                  START
-                </span>
-              </div>
-
-              <!-- Separating line -->
-              <hr class="border-t-2 border-[#111111] my-5" />
-
-              <!-- Description -->
-              <p class="text-sm text-[#3A3732] leading-relaxed mb-6">
-                Kichik bizneslar va o‘z xizmatlarini onlayn qabul qilishni tez boshlamoqchi bo‘lgan tadbirkorlar uchun tayyor bazaviy yechim.
-              </p>
-
-              <!-- Bullet Points -->
-              <ul class="space-y-3.5 text-sm font-medium text-[#111111] mb-8">
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>Bazaviy web-app (Mini App) yoki Telegram bot yaratish</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>Ishonchli tezkor hosting va doimiy texnik qo‘llab-quvvatlash</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>Buyurtma va murojaatlarni qabul qiluvchi kichik avtomatizatsiya</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>Pearl ADS reklama kabinetiga tezkor ulanish</span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Price & CTA at bottom -->
-            <div>
-              <div class="pt-5 border-t-2 border-[#111111]/20 mb-5">
-                <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="font-worn-display text-2xl sm:text-3xl text-[#111111]">70,000</span>
-                  <span class="font-mono text-xs font-bold text-[#111111]">UZS / oyiga</span>
-                </div>
-                <p class="font-mono text-[11px] text-[#4A4741] mt-1">
-                  Hosting va boshqaruv narx ichida
-                </p>
-              </div>
-
-              <a
-                href="/authentication/?plan=basic"
-                class="btn-ink w-full py-3.5 px-5 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
-              >
-                <span>Basic ni tanlash</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- ================================================================
-               TIER 2: BLAZE (120,000 UZS / oyiga — FEATURED)
-               ================================================================ -->
-          <article class="editorial-card p-7 sm:p-8 flex flex-col justify-between bg-[#EBE4D5] relative">
-            <div>
-              <!-- Title & Tag -->
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-worn-display text-2xl sm:text-3xl uppercase text-[#111111]">
-                  Blaze
-                </h3>
-                <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#111111] text-[#F5F1E8]">
-                  ENG OMMABOP
-                </span>
-              </div>
-
-              <!-- Separating line -->
-              <hr class="border-t-2 border-[#111111] my-5" />
-
-              <!-- Description -->
-              <p class="text-sm text-[#2A2824] leading-relaxed mb-6">
-                To‘liq katalogli professional Telegram Mini App va reklama tarmog‘imizda bepul kreditlar bilan savdoni oshirish paketi.
-              </p>
-
-              <!-- Bullet Points -->
-              <ul class="space-y-3.5 text-sm font-medium text-[#111111] mb-8">
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span><strong>Basic tarifidagi barcha imkoniyatlar</strong> (hosting va texnik boshqaruv)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>Maxsus dizayndagi yuqori sifatli <strong>Telegram Mini App</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>To‘liq mahsulotlar katalogi va qulay <strong>Admin Panel</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>Biznesingizni reklama qilish uchun <strong>bepul Ad Credits</strong></span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Price & CTA at bottom -->
-            <div>
-              <div class="pt-5 border-t-2 border-[#111111]/25 mb-5">
-                <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="font-worn-display text-2xl sm:text-3xl text-[#111111]">120,000</span>
-                  <span class="font-mono text-xs font-bold text-[#111111]">UZS / oyiga</span>
-                </div>
-                <p class="font-mono text-[11px] text-[#2A2824] mt-1">
-                  + Bepul reklama kreditlari bonusi
-                </p>
-              </div>
-
-              <a
-                href="/authentication/?plan=blaze"
-                class="btn-ink w-full py-3.5 px-5 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
-              >
-                <span>Blaze ni tanlash</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- ================================================================
-               TIER 3: PRO / SCALE (300,000 – 500,000 UZS / oyiga)
-               ================================================================ -->
-          <article class="editorial-card p-7 sm:p-8 flex flex-col justify-between bg-[#FAF7F0]">
-            <div>
-              <!-- Title & Tag -->
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-worn-display text-2xl sm:text-3xl uppercase text-[#111111]">
-                  Pro
-                </h3>
-                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                  FULL + AI
-                </span>
-              </div>
-
-              <!-- Separating line -->
-              <hr class="border-t-2 border-[#111111] my-5" />
-
-              <!-- Description -->
-              <p class="text-sm text-[#3A3732] leading-relaxed mb-6">
-                Keng ko‘lamli bizneslar uchun: professional Mini App, alohida veb-sayt, shaxsiy domen, katta reklama kreditlari va AI avtomatizatsiya.
-              </p>
-
-              <!-- Bullet Points -->
-              <ul class="space-y-3.5 text-sm font-medium text-[#111111] mb-8">
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span><strong>Basic va Blaze</strong> tariflaridagi barcha imkoniyatlar</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>Professional Mini App + to‘liq <strong>Veb-sayt, Domen va Hosting</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>Platformamizda kengaytirilgan <strong>bepul reklama kreditlari</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
-                  <span>Buyurtmalarni qabul qilishda <strong>AI Avtomatizatsiya (Beta)</strong></span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Price & CTA at bottom -->
-            <div>
-              <div class="pt-5 border-t-2 border-[#111111]/20 mb-5">
-                <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="font-worn-display text-xl sm:text-2xl text-[#111111]">300,000 – 500,000</span>
-                  <span class="font-mono text-xs font-bold text-[#111111]">UZS / oyiga</span>
-                </div>
-                <p class="font-mono text-[11px] text-[#4A4741] mt-1">
-                  Loyiha hajmi va AI moduliga qarab
-                </p>
-              </div>
-
-              <a
-                href="/authentication/?plan=pro"
-                class="btn-ink w-full py-3.5 px-5 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
-              >
-                <span>Pro ni Tanlash</span>
-              </a>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           4. FREE TIER FOR EARLY ENTREPRENEURS (WATCH ADS -> EARN AD CREDITS)
-           ==================================================================== -->
-      <section aria-labelledby="free-tier-heading" class="mb-20 sm:mb-28">
-        <div class="editorial-card p-7 sm:p-10 lg:p-12 bg-[#111111] text-[#F5F1E8]">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            <!-- Left Content -->
-            <div class="lg:col-span-8">
-              <!-- <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#F5F1E8]/40 font-mono text-xs uppercase tracking-widest text-[#DDD3BE] mb-4">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                <span>YOSH TADBIRKORLAR UCHUN MAXSUS</span>
-              </div> -->
-
-              <h2 id="free-tier-heading" class="font-worn-display text-2xl sm:text-4xl uppercase text-[#F5F1E8] leading-tight mb-4">
-                Free Tier: 0 UZS / oyiga
-              </h2>
-
-              <p class="text-sm sm:text-base text-[#DDD3BE] leading-relaxed max-w-2xl mb-6">
-                Boshlang‘ich sarmoyangiz yo‘qmi? Muammo emas. Yosh tadbirkorlar platformamizda reklamalarni tomosha qilish orqali <strong class="text-[#F5F1E8]">bepul reklama kreditlari</strong> yig‘ishlari va ularni o‘z bizneslarini targ‘ib qilish uchun sarflashlari mumkin.
-              </p>
-
-              <!-- 3 Simple Steps -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#F5F1E8]/20">
-                <div>
-                  <span class="font-worn-heading text-sm text-[#F5F1E8]">1. Reklamalarni ko‘ring</span>
-                </div>
-                <div>
-                  <span class="font-worn-heading text-sm text-[#F5F1E8]">2. Ad Credits yig‘ing</span>
-                </div>
-                <div>
-                  <span class="font-worn-heading text-sm text-[#F5F1E8]">3. O‘z biznesingizni reklama qiling</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right CTA Box -->
-            <div class="lg:col-span-4 rounded-2xl border-2 border-[#F5F1E8]/25 bg-[#1E1E1E] p-6 sm:p-7 flex flex-col justify-between">
-              <div class="mb-6">
-                <span class="font-mono text-xs uppercase tracking-wider text-[#DDD3BE] block mb-1">
-                  Oylik to‘lov
-                </span>
-                <div class="font-worn-display text-3xl sm:text-4xl text-[#F5F1E8]">
-                  0 UZS
-                </div>
-              </div>
-
-              <a
-                href="/authentication/?plan=free"
-                class="w-full py-4 px-6 rounded-full bg-[#F5F1E8] text-[#111111] border-2 border-[#F5F1E8] font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-transparent hover:text-[#F5F1E8] transition-colors"
-              >
-                <span>Bepul boshlash</span>
-              </a>
-            </div>
-
+          <div class="space-y-4 text-sm sm:text-base text-[#2A2824] leading-relaxed legal-justified">
+            <p>
+              Platforma xizmatlaridan to‘liq va xavfsiz foydalanishingizni ta’minlash maqsadida biz siz taqdim etgan hamda tizimdan foydalanish jarayonida avtomatik tarzda shakllanadigan ma’lumotlarni yig‘amiz. Ro‘yxatdan o‘tish bosqichida sizning to‘liq ismingiz, elektron pochta manzilingiz, yashash shahringiz yoki manzilingiz, shuningdek Google hisobingiz orqali kirganingizda asosiy profil identifikatorlaringiz qayd etiladi.
+            </p>
+            <p>
+              Tanlangan rolingizga qarab qo‘shimcha kasbiy ma’lumotlar ham so‘raladi: reklama beruvchilardan biznes faoliyati tavsifi va rejalashtirilgan oylik reklama byudjeti haqidagi ma’lumotlar, nashriyotchi va blogerlardan esa ijtimoiy tarmoq havolalari, auditoriya ko‘rsatkichlari hamda kontent yo‘nalishi haqidagi ma’lumotlar olinadi. Bundan tashqari, firibgarlikning oldini olish (anti-fraud) va reklama samaradorligini aniq hisoblash uchun IP-manzil, qurilma turi, brauzer parametrlari, ko‘rishlar (CPM), kliklar (CPC) va konversiyalar (CPA) statistikasi qayta ishlanadi.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ====================================================================
-           5. FEATURE COMPARISON TABLE
-           ==================================================================== -->
-      <!-- ====================================================================
-          5. FEATURE COMPARISON TABLE (PC) + AUTO-SWIPE CARDS (MOBILE)
-          ==================================================================== -->
-      <section class="border-t-2 border-[#111111] pt-16 sm:pt-20 mb-20 sm:mb-28">
-        <div class="max-w-2xl mb-8 sm:mb-10">
-          <h2 class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
-            Tariflar farqi
+        <!-- SECTION 2 -->
+        <section class="editorial-card p-6 sm:p-9">
+          <h2 class="font-worn-heading text-lg sm:text-2xl uppercase text-[#111111] text-center mb-5">
+            2. Ma’lumotlardan foydalanish maqsadlari
           </h2>
-        </div>
-
-        <!-- PC VIEW: Existing Comparison Table -->
-        <div class="hidden md:block overflow-x-auto rounded-2xl border-2 border-[#111111] bg-[#FAF7F0]">
-          <table class="w-full text-left border-collapse min-w-[680px]">
-            <thead>
-              <tr class="border-b-2 border-[#111111] bg-[#EBE4D5]">
-                <th class="py-4 px-5 font-worn-heading text-xs sm:text-sm uppercase text-[#111111]">Imkoniyatlar</th>
-                <th class="py-4 px-4 font-worn-heading text-xs sm:text-sm uppercase text-[#111111] text-center">Free</th>
-                <th class="py-4 px-4 font-worn-heading text-xs sm:text-sm uppercase text-[#111111] text-center">Basic</th>
-                <th class="py-4 px-4 font-worn-heading text-xs sm:text-sm uppercase text-[#111111] text-center bg-[#111111] text-[#F5F1E8]">Blaze</th>
-                <th class="py-4 px-4 font-worn-heading text-xs sm:text-sm uppercase text-[#111111] text-center">Pro</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#111111]/20 text-sm">
-              <tr>
-                <td class="py-4 px-5 font-medium text-[#111111]">Oylik narx</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center">0 UZS</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center">70,000 UZS</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center bg-[#EBE4D5]/60">120,000 UZS</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center">300k–500k UZS</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-5 font-medium text-[#111111]">Telegram Bot / Bazaviy Web-App + Hosting</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 text-center font-bold text-[#111111]">✓</td>
-                <td class="py-4 px-4 text-center font-bold text-[#111111] bg-[#EBE4D5]/60">✓</td>
-                <td class="py-4 px-4 text-center font-bold text-[#111111]">✓</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-5 font-medium text-[#111111]">Buyurtmalarni avtomatlashtirish</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 font-mono text-xs text-center">Bazaviy</td>
-                <td class="py-4 px-4 font-mono text-xs text-center bg-[#EBE4D5]/60">To‘liq</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center">AI (Beta)</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-5 font-medium text-[#111111]">Yuqori sifatli Mini App + Katalog + Admin Panel</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 text-center font-bold text-[#111111] bg-[#EBE4D5]/60">✓</td>
-                <td class="py-4 px-4 text-center font-bold text-[#111111]">✓ (Pro)</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-5 font-medium text-[#111111]">Alohida Veb-sayt + Shaxsiy Domen va Hosting</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 text-center text-[#78736A] bg-[#EBE4D5]/60">—</td>
-                <td class="py-4 px-4 text-center font-bold text-[#111111]">✓</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-5 font-medium text-[#111111]">Pearl ADS tarmog‘ida Bepul Reklama Kreditlari</td>
-                <td class="py-4 px-4 font-mono text-xs text-center">Reklama ko‘rib yig‘ish</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center bg-[#EBE4D5]/60">Bonus kiritilgan</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center">Katta bonus</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- MOBILE VIEW: 1-Card-Per-Tariff Auto-Advancing Carousel -->
-        <div class="block md:hidden" id="mobile-tariff-carousel">
-          <!-- Top Pill Tabs & Progress Indicators -->
-          <div class="grid grid-cols-4 gap-1.5 mb-4" id="tariff-carousel-tabs">
-            <button type="button" data-slide="0" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#111111] text-[#F5F1E8] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
-              <span>Free</span>
-              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#F5F1E8] tariff-dot-progress"></span>
-            </button>
-            <button type="button" data-slide="1" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#FAF7F0] text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
-              <span>Basic</span>
-              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#111111] w-0"></span>
-            </button>
-            <button type="button" data-slide="2" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#FAF7F0] text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
-              <span>Blaze</span>
-              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#111111] w-0"></span>
-            </button>
-            <button type="button" data-slide="3" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#FAF7F0] text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
-              <span>Pro</span>
-              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#111111] w-0"></span>
-            </button>
+          <div class="space-y-4 text-sm sm:text-base text-[#2A2824] leading-relaxed legal-justified">
+            <p>
+              Yig‘ilgan barcha ma’lumotlar faqat Platformaning asosiy vazifalarini bajarish va foydalanuvchi tajribasini yaxshilash uchun qo‘llaniladi. Xususan, sizning shaxsiy kabinetingizni yaratish, reklama kampaniyalarini hudud, til (o‘zbek, rus, ingliz) va auditoriya qiziqishlari bo‘yicha aniq targetlash, shuningdek biznesingiz uchun buyurtma qilingan Telegram bot, Mini App yoki veb-sayt infratuzilmasini sozlash va texnik boshqarish maqsadida foydalaniladi.
+            </p>
+            <p>
+              Nashriyotchilar uchun ushbu ma’lumotlar daromadlarni shaffof hisoblash, reklama kreditlarini taqsimlash hamda Uzcard, Humo yoki bank hisob raqamlariga to‘lovlarni amalga oshirish jarayonida zarur bo‘ladi. Shuningdek, biz texnik nosozliklarni bartaraf etish, sun’iy trafik va botlarni aniqlash hamda tizim xavfsizligi yoki tarif shartlaridagi muhim o‘zgarishlar haqida xabardor qilish uchun aloqa ma’lumotlaringizdan foydalanishimiz mumkin.
+            </p>
           </div>
+        </section>
 
-          <!-- Swipeable Track -->
-          <div id="tariff-track" class="tariff-carousel-track pb-2">
-
-            <!-- SLIDE 1: FREE -->
-            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#FAF7F0] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Free</h3>
-                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                    01 / 04
-                  </span>
-                </div>
-                <div class="mt-2 font-worn-display text-xl text-[#111111]">
-                  0 <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
-                </div>
-
-                <hr class="border-t-2 border-[#111111] my-4" />
-
-                <ul class="space-y-3 text-sm">
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Telegram Bot / Bazaviy Web-App + Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Buyurtmalarni avtomatlashtirish</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Yuqori sifatli Mini App + Katalog + Admin Panel</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Bepul Reklama Kreditlari (Reklama ko‘rib yig‘ish)</span>
-                  </li>
-                </ul>
-              </div>
-
-              <a href="/authentication/?plan=free" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
-                TANLASH
-              </a>
-            </article>
-
-            <!-- SLIDE 2: BASIC -->
-            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#FAF7F0] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Basic</h3>
-                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                    02 / 04
-                  </span>
-                </div>
-                <div class="mt-2 font-worn-display text-xl text-[#111111]">
-                  70,000 <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
-                </div>
-
-                <hr class="border-t-2 border-[#111111] my-4" />
-
-                <ul class="space-y-3 text-sm">
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Telegram Bot / Bazaviy Web-App + Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Buyurtmalarni avtomatlashtirish (Bazaviy)</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Yuqori sifatli Mini App + Katalog + Admin Panel</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Pearl ADS tarmog‘ida Bepul Reklama Kreditlari</span>
-                  </li>
-                </ul>
-              </div>
-
-              <a href="/authentication/?plan=basic" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
-                TANLASH
-              </a>
-            </article>
-
-            <!-- SLIDE 3: BLAZE (FEATURED) -->
-            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#EBE4D5] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Blaze</h3>
-                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#111111] text-[#F5F1E8]">
-                    ENG OMMABOP
-                  </span>
-                </div>
-                <div class="mt-2 font-worn-display text-xl text-[#111111]">
-                  120,000 <span class="font-mono text-xs font-bold text-[#2A2824]">UZS / oyiga</span>
-                </div>
-
-                <hr class="border-t-2 border-[#111111] my-4" />
-
-                <ul class="space-y-3 text-sm">
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Telegram Bot / Bazaviy Web-App + Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Buyurtmalarni avtomatlashtirish (To‘liq)</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Yuqori sifatli Mini App + Katalog + Admin Panel</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Bepul Reklama Kreditlari (Bonus kiritilgan)</span>
-                  </li>
-                </ul>
-              </div>
-
-              <a href="/authentication/?plan=blaze" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
-                TANLASH
-              </a>
-            </article>
-
-            <!-- SLIDE 4: PRO -->
-            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#FAF7F0] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Pro</h3>
-                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                    FULL + AI
-                  </span>
-                </div>
-                <div class="mt-2 font-worn-display text-xl text-[#111111]">
-                  300k–500k <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
-                </div>
-
-                <hr class="border-t-2 border-[#111111] my-4" />
-
-                <ul class="space-y-3 text-sm">
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Telegram Bot / Bazaviy Web-App + Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Buyurtmalarni avtomatlashtirish — <strong>AI (Beta)</strong></span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Yuqori sifatli Mini App (Pro) + Katalog + Admin Panel</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Bepul Reklama Kreditlari (Katta bonus)</span>
-                  </li>
-                </ul>
-              </div>
-
-              <a href="/authentication/?plan=pro" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
-                TANLASH
-              </a>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           6. FAQ SECTION
-           ==================================================================== -->
-      <section class="border-t-2 border-[#111111] pt-16 sm:pt-20">
-        <div class="max-w-2xl mb-10">
-          <!-- <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#4A4741] mb-2">03 / Ko‘p beriladigan savollar</p> -->
-          <h2 class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
-            Savol va javoblar
+        <!-- SECTION 3 -->
+        <section class="editorial-card p-6 sm:p-9">
+          <h2 class="font-worn-heading text-lg sm:text-2xl uppercase text-[#111111] text-center mb-5">
+            3. Ma’lumotlarni saqlash va texnik xavfsizlik
           </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="faq-item p-6 sm:p-7">
-            <h3 class="font-worn-heading text-base sm:text-lg text-[#111111] mb-2.5">
-              Hosting va texnik boshqaruv uchun alohida to‘lanadimi?
-            </h3>
-            <p class="text-sm text-[#3A3732] leading-relaxed">
-              Yo‘q. Basic, Blaze va Pro tariflaridagi oylik to‘lov ichiga server hostingi, bot va Mini App ishlashini 24/7 kuzatish hamda texnik yangilanishlar to‘liq kiritilgan.
+          <div class="space-y-4 text-sm sm:text-base text-[#2A2824] leading-relaxed legal-justified">
+            <p>
+              Pearl ADS foydalanuvchilarning shaxsiy ma’lumotlarini ruxsatsiz kirish, o‘zgartirish, oshkor qilish yoki yo‘q qilishdan himoyalash uchun zamonaviy shifrlash protokollari (HTTPS/TLS) va xavfsiz bulutli infratuzilmadan foydalanadi. Autentifikatsiya jarayonlari himoyalangan sanoat standartlari asosida amalga oshiriladi va parollar ochiq matn ko‘rinishida saqlanmaydi.
+            </p>
+            <p>
+              Ma’lumotlarga kirish huquqi faqat tizimning uzluksiz ishlashi, texnik qo‘llab-quvvatlash va moliyaviy hisob-kitoblarni yuritish uchun bevosita mas’ul bo‘lgan vakolatli mutaxassislar bilan cheklangan. Sizning ma’lumotlaringiz hisobingiz faol bo‘lgan davr mobaynida hamda qonunchilikda belgilangan buxgalteriya va soliq hisobotlari muddatlari davomida saqlanadi.
             </p>
           </div>
+        </section>
 
-          <div class="faq-item p-6 sm:p-7">
-            <h3 class="font-worn-heading text-base sm:text-lg text-[#111111] mb-2.5">
-              Bepul reklama kreditlari qanday ishlaydi?
-            </h3>
-            <p class="text-sm text-[#3A3732] leading-relaxed">
-              Blaze va Pro tariflarida har oy hisobingizga tayyor reklama kreditlari beriladi. Free tarifida esa siz platformadagi reklamalarni ko‘rib kredit ishlaysiz va ularni o‘z biznesingiz reklamasiga sarflaysiz.
+        <!-- SECTION 4 -->
+        <section class="editorial-card p-6 sm:p-9">
+          <h2 class="font-worn-heading text-lg sm:text-2xl uppercase text-[#111111] text-center mb-5">
+            4. Uchinchi shaxslar va hamkor xizmatlar
+          </h2>
+          <div class="space-y-4 text-sm sm:text-base text-[#2A2824] leading-relaxed legal-justified">
+            <p>
+              Biz foydalanuvchilarning shaxsiy ma’lumotlarini hech qachon uchinchi shaxslarga sotmaymiz va tijorat maqsadlarida ijaraga bermaymiz. Ma’lumotlar faqat Platforma faoliyati uchun zarur bo‘lgan ishonchli texnik hamkorlar (masalan, bulutli ma’lumotlar bazasi, autentifikatsiya provayderlari hamda mahalliy to‘lov tizimlari) bilan maxfiylik majburiyatlariga rioya qilingan holda almashilishi mumkin.
+            </p>
+            <p>
+              O‘zbekiston Respublikasining «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonuni va boshqa amaldagi me’yoriy-huquqiy hujjatlarda nazarda tutilgan hollarda, vakolatli davlat organlarining qonuniy so‘roviga binoan ma’lumotlar taqdim etilishi mumkin. Reklama beruvchilarga esa nashriyotchilarning shaxsiy kontaktlari emas, balki faqat umumlashtirilgan kampaniya samaradorligi ko‘rsatkichlari taqdim etiladi.
             </p>
           </div>
+        </section>
 
-          <div class="faq-item p-6 sm:p-7">
-            <h3 class="font-worn-heading text-base sm:text-lg text-[#111111] mb-2.5">
-              Pro tarifidagi AI Avtomatizatsiya (Beta) nima qiladi?
-            </h3>
-            <p class="text-sm text-[#3A3732] leading-relaxed">
-              Sun’iy intellekt mijozlarning savollariga javob beradi, katalogdan mos mahsulotni tavsiya qiladi va buyurtmalarni operator ishtirokisiz avtomatik rasmiylashtiradi.
+        <!-- SECTION 5 -->
+        <section class="editorial-card p-6 sm:p-9">
+          <h2 class="font-worn-heading text-lg sm:text-2xl uppercase text-[#111111] text-center mb-5">
+            5. Cookie-fayllar va analitika
+          </h2>
+          <div class="space-y-4 text-sm sm:text-base text-[#2A2824] leading-relaxed legal-justified">
+            <p>
+              Platforma veb-sayti va Mini App ilovalarida foydalanuvchi sessiyasini faol ushlab turish, til sozlamalarini eslab qolish, interfeys tezligini oshirish hamda reklama ko‘rsatish chastotasini nazorat qilish uchun cookie-fayllar va lokal xotira (Local Storage) texnologiyalari qo‘llaniladi. Ushbu texnologiyalar har safar tizimga qayta login kiritmasdan qulay ishlashingizga yordam beradi.
+            </p>
+            <p>
+              Siz istalgan vaqtda brauzer sozlamalari orqali cookie-fayllarni cheklashingiz yoki o‘chirib tashlashingiz mumkin. Biroq cookie-fayllarning to‘liq o‘chirib qo‘yilishi shaxsiy kabinetga kirish, tariflarni boshqarish yoki reklama statistikasini real vaqt rejimida kuzatish funksiyalarining cheklanishiga olib kelishi mumkin.
             </p>
           </div>
+        </section>
 
-          <div class="faq-item p-6 sm:p-7">
-            <h3 class="font-worn-heading text-base sm:text-lg text-[#111111] mb-2.5">
-              Keyinchalik tarifni yuqoriroq rejaga o‘tkazish mumkinmi?
-            </h3>
-            <p class="text-sm text-[#3A3732] leading-relaxed">
-              Albatta. Siz Free yoki Basic tarifidan boshlab, biznesingiz o‘sishi bilan barcha ma’lumotlar va katalogingizni saqlagan holda Blaze yoki Pro tarifiga o‘tishingiz mumkin.
+        <!-- SECTION 6 -->
+        <section class="editorial-card p-6 sm:p-9">
+          <h2 class="font-worn-heading text-lg sm:text-2xl uppercase text-[#111111] text-center mb-5">
+            6. Foydalanuvchi huquqlari va murojaat tartibi
+          </h2>
+          <div class="space-y-4 text-sm sm:text-base text-[#2A2824] leading-relaxed legal-justified">
+            <p>
+              Har bir foydalanuvchi o‘zining Platformada saqlanayotgan shaxsiy ma’lumotlari bilan tanishish, eskirgan yoki noto‘g‘ri ma’lumotlarni tahrirlash, reklama xabarnomalaridan voz kechish hamda o‘z hisobini va unga bog‘langan shaxsiy ma’lumotlarni o‘chirishni talab qilish huquqiga ega. Hisobni o‘chirish bo‘yicha so‘rov kelib tushganda, yakunlanmagan moliyaviy hisob-kitoblar yopilgandan so‘ng ma’lumotlar tizimdan o‘chiriladi yoki shaxssizlantiriladi.
+            </p>
+            <p>
+              Pearl ADS ushbu Maxfiylik siyosatiga vaqti-vaqti bilan yangi xizmatlar yoki qonunchilik talablaridan kelib chiqib o‘zgartirishlar kiritishi mumkin. Yangilangan tahrir ushbu sahifada e’lon qilingan paytdan boshlab kuchga kiradi. Maxfiylik siyosati yoki shaxsiy ma’lumotlaringizni qayta ishlash yuzasidan savol va takliflaringiz bo‘lsa, shaxsiy kabinetdagi qo‘llab-quvvatlash bo‘limi orqali bizga murojaat qilishingiz mumkin.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
+
+      </div>
 
     </div>
   </main>
 
   <!-- ========================================================================
-       7. FOOTER (Exact Match with Main Landing Page)
+       3. FOOTER (Exact Match with Main Landing Page + Mobile-Only Legal Links)
        ======================================================================== -->
   <footer class="bg-[#111111] text-[#F5F1E8] border-t-2 border-[#111111]">
     
@@ -1050,8 +492,8 @@
           <p class="font-mono text-xs text-[#DDD3BE]">Markaziy Osiyo auditoriyasi</p>
         </div>
         <div>
-          <p class="font-worn-display text-2xl sm:text-4xl text-[#F5F1E8] mb-1.5">BOT & APP</p>
-          <p class="font-mono text-xs text-[#DDD3BE]">Tayyor raqamli infratuzilma</p>
+          <p class="font-worn-display text-2xl sm:text-4xl text-[#F5F1E8] mb-1.5">CPA & UGC</p>
+          <p class="font-mono text-xs text-[#DDD3BE]">Natijaga asoslangan tizim</p>
         </div>
         <div>
           <p class="font-worn-display text-2xl sm:text-4xl text-[#F5F1E8] mb-1.5">UZ / RU / EN</p>
@@ -1081,12 +523,12 @@
         </div>
 
         <p class="text-xs text-[#DDD3BE] text-center md:text-left max-w-md leading-relaxed">
-          Markaziy Osiyo va O‘zbekiston mahalliy bizneslari uchun Telegram bot, Mini App, veb-sayt va AdTech ekotizimi.
+          Markaziy Osiyo va O‘zbekiston mahalliy bizneslari hamda kontent yaratuvchilari uchun qurilgan AdTech ekotizimi.
         </p>
 
         <!-- Mobile-only Legal Links -->
         <nav aria-label="Huquqiy havolalar" class="flex sm:hidden items-center justify-center gap-4 text-xs font-medium text-[#F5F1E8]">
-          <a href="/privacy/" class="underline underline-offset-4 decoration-[#F5F1E8]/40 hover:decoration-[#F5F1E8] transition-colors">
+          <a href="/privacy/" class="underline underline-offset-4 decoration-[#F5F1E8] transition-colors" aria-current="page">
             Maxfiylik siyosati
           </a>
           <span class="w-1 h-1 rounded-full bg-[#F5F1E8]/40" aria-hidden="true"></span>
@@ -1121,97 +563,6 @@
     }
     window.addEventListener('scroll', handleHeaderScroll, { passive: true });
     handleHeaderScroll();
-
-    // Mobile Tariff Comparison Auto-Carousel (5s per card, pauses while swiping/touching)
-    (function initMobileTariffCarousel() {
-      const track = document.getElementById('tariff-track');
-      const tabBtns = document.querySelectorAll('.tariff-tab-btn');
-      if (!track || !tabBtns.length) return;
-
-      let currentIndex = 0;
-      let autoTimer = null;
-      let isInteracting = false;
-      const totalSlides = tabBtns.length;
-
-      function updateActiveTab(index) {
-        currentIndex = index;
-        tabBtns.forEach((btn, i) => {
-          const bar = btn.querySelector('.tariff-bar');
-          if (i === index) {
-            btn.classList.remove('bg-[#FAF7F0]', 'text-[#111111]');
-            btn.classList.add('bg-[#111111]', 'text-[#F5F1E8]');
-            bar.classList.remove('w-0', 'bg-[#111111]', 'tariff-dot-progress');
-            bar.classList.add('bg-[#F5F1E8]');
-            void bar.offsetWidth; // restart 5s progress animation
-            if (!isInteracting) bar.classList.add('tariff-dot-progress');
-          } else {
-            btn.classList.remove('bg-[#111111]', 'text-[#F5F1E8]');
-            btn.classList.add('bg-[#FAF7F0]', 'text-[#111111]');
-            bar.classList.remove('tariff-dot-progress', 'bg-[#F5F1E8]');
-            bar.classList.add('w-0', 'bg-[#111111]');
-          }
-        });
-      }
-
-      function goToSlide(index) {
-        const slideWidth = track.clientWidth + 16; // card width + 1rem gap
-        track.scrollTo({ left: index * slideWidth, behavior: 'smooth' });
-        updateActiveTab(index);
-      }
-
-      function startAutoPlay() {
-        stopAutoPlay();
-        autoTimer = setInterval(() => {
-          if (isInteracting || window.innerWidth >= 768) return;
-          const next = (currentIndex + 1) % totalSlides;
-          goToSlide(next);
-        }, 5000);
-      }
-
-      function stopAutoPlay() {
-        if (autoTimer) {
-          clearInterval(autoTimer);
-          autoTimer = null;
-        }
-      }
-
-      // Click tab pill to jump directly
-      tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.slide);
-          goToSlide(idx);
-          startAutoPlay();
-        });
-      });
-
-      // Sync active tab when user swipes manually
-      let scrollTimeout;
-      track.addEventListener('scroll', () => {
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-          const slideWidth = track.clientWidth + 16;
-          const detectedIndex = Math.round(track.scrollLeft / slideWidth);
-          if (detectedIndex !== currentIndex && detectedIndex >= 0 && detectedIndex < totalSlides) {
-            updateActiveTab(detectedIndex);
-          }
-        }, 90);
-      }, { passive: true });
-
-      // Pause auto-advance while user is touching/swiping, resume after release
-      track.addEventListener('touchstart', () => {
-        isInteracting = true;
-        stopAutoPlay();
-      }, { passive: true });
-
-      track.addEventListener('touchend', () => {
-        isInteracting = false;
-        updateActiveTab(currentIndex);
-        startAutoPlay();
-      }, { passive: true });
-
-      updateActiveTab(0);
-      startAutoPlay();
-    })();
   </script>
 </body>
 </html>
