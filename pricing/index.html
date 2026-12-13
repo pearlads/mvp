@@ -302,6 +302,34 @@
     .faq-item:hover {
       box-shadow: 4px 4px 0px var(--ink-black);
     }
+
+    /* ==========================================================================
+    MOBILE TARIFF COMPARISON CAROUSEL (Auto-scroll 5s + Swipe + Progress Bar)
+    ========================================================================== */
+    .tariff-carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 1rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tariff-carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+
+    @keyframes tariffProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .tariff-dot-progress {
+      animation: tariffProgress 5s linear forwards;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#111111] selection:text-[#F5F1E8]">
@@ -353,8 +381,7 @@
           href="/authentication/"
           class="header-start-btn btn-ink px-5 py-2 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2"
         >
-          <span>START</span>
-          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          <span>BOSHLASH</span>
         </a>
       </div>
     </div>
@@ -484,7 +511,6 @@
                 class="btn-ink w-full py-3.5 px-5 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
               >
                 <span>Basic ni tanlash</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
             </div>
           </article>
@@ -550,7 +576,6 @@
                 class="btn-ink w-full py-3.5 px-5 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
               >
                 <span>Blaze ni tanlash</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
             </div>
           </article>
@@ -615,8 +640,7 @@
                 href="/authentication/?plan=pro"
                 class="btn-ink w-full py-3.5 px-5 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
               >
-                <span>Pro ni boshlash</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span>Pro ni Tanlash</span>
               </a>
             </div>
           </article>
@@ -649,16 +673,13 @@
               <!-- 3 Simple Steps -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#F5F1E8]/20">
                 <div>
-                  <span class="font-mono text-xs text-[#7D786E] block mb-1">01 / QADAM</span>
-                  <span class="font-worn-heading text-sm text-[#F5F1E8]">Reklamalarni ko‘ring</span>
+                  <span class="font-worn-heading text-sm text-[#F5F1E8]">1. Reklamalarni ko‘ring</span>
                 </div>
                 <div>
-                  <span class="font-mono text-xs text-[#7D786E] block mb-1">02 / QADAM</span>
-                  <span class="font-worn-heading text-sm text-[#F5F1E8]">Ad Credits yig‘ing</span>
+                  <span class="font-worn-heading text-sm text-[#F5F1E8]">2. Ad Credits yig‘ing</span>
                 </div>
                 <div>
-                  <span class="font-mono text-xs text-[#7D786E] block mb-1">03 / QADAM</span>
-                  <span class="font-worn-heading text-sm text-[#F5F1E8]">O‘z biznesingizni reklama qiling</span>
+                  <span class="font-worn-heading text-sm text-[#F5F1E8]">3. O‘z biznesingizni reklama qiling</span>
                 </div>
               </div>
             </div>
@@ -679,7 +700,6 @@
                 class="w-full py-4 px-6 rounded-full bg-[#F5F1E8] text-[#111111] border-2 border-[#F5F1E8] font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-transparent hover:text-[#F5F1E8] transition-colors"
               >
                 <span>Bepul boshlash</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
             </div>
 
@@ -690,15 +710,18 @@
       <!-- ====================================================================
            5. FEATURE COMPARISON TABLE
            ==================================================================== -->
+      <!-- ====================================================================
+          5. FEATURE COMPARISON TABLE (PC) + AUTO-SWIPE CARDS (MOBILE)
+          ==================================================================== -->
       <section class="border-t-2 border-[#111111] pt-16 sm:pt-20 mb-20 sm:mb-28">
-        <div class="max-w-2xl mb-10">
-          <!-- <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#4A4741] mb-2">02 / Batafsil taqqoslash</p> -->
+        <div class="max-w-2xl mb-8 sm:mb-10">
           <h2 class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
             Tariflar farqi
           </h2>
         </div>
 
-        <div class="overflow-x-auto rounded-2xl border-2 border-[#111111] bg-[#FAF7F0]">
+        <!-- PC VIEW: Existing Comparison Table -->
+        <div class="hidden md:block overflow-x-auto rounded-2xl border-2 border-[#111111] bg-[#FAF7F0]">
           <table class="w-full text-left border-collapse min-w-[680px]">
             <thead>
               <tr class="border-b-2 border-[#111111] bg-[#EBE4D5]">
@@ -754,6 +777,210 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- MOBILE VIEW: 1-Card-Per-Tariff Auto-Advancing Carousel -->
+        <div class="block md:hidden" id="mobile-tariff-carousel">
+          <!-- Top Pill Tabs & Progress Indicators -->
+          <div class="grid grid-cols-4 gap-1.5 mb-4" id="tariff-carousel-tabs">
+            <button type="button" data-slide="0" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#111111] text-[#F5F1E8] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
+              <span>Free</span>
+              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#F5F1E8] tariff-dot-progress"></span>
+            </button>
+            <button type="button" data-slide="1" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#FAF7F0] text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
+              <span>Basic</span>
+              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#111111] w-0"></span>
+            </button>
+            <button type="button" data-slide="2" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#FAF7F0] text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
+              <span>Blaze</span>
+              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#111111] w-0"></span>
+            </button>
+            <button type="button" data-slide="3" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#FAF7F0] text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
+              <span>Pro</span>
+              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#111111] w-0"></span>
+            </button>
+          </div>
+
+          <!-- Swipeable Track -->
+          <div id="tariff-track" class="tariff-carousel-track pb-2">
+
+            <!-- SLIDE 1: FREE -->
+            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#FAF7F0] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Free</h3>
+                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
+                    01 / 04
+                  </span>
+                </div>
+                <div class="mt-2 font-worn-display text-xl text-[#111111]">
+                  0 <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
+                </div>
+
+                <hr class="border-t-2 border-[#111111] my-4" />
+
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
+                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span class="line-through">Telegram Bot / Bazaviy Web-App + Hosting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
+                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span class="line-through">Buyurtmalarni avtomatlashtirish</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
+                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span class="line-through">Yuqori sifatli Mini App + Katalog + Admin Panel</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
+                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Bepul Reklama Kreditlari (Reklama ko‘rib yig‘ish)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a href="/authentication/?plan=free" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
+                TANLASH
+              </a>
+            </article>
+
+            <!-- SLIDE 2: BASIC -->
+            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#FAF7F0] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Basic</h3>
+                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
+                    02 / 04
+                  </span>
+                </div>
+                <div class="mt-2 font-worn-display text-xl text-[#111111]">
+                  70,000 <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
+                </div>
+
+                <hr class="border-t-2 border-[#111111] my-4" />
+
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Telegram Bot / Bazaviy Web-App + Hosting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Buyurtmalarni avtomatlashtirish (Bazaviy)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
+                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span class="line-through">Yuqori sifatli Mini App + Katalog + Admin Panel</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
+                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
+                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span class="line-through">Pearl ADS tarmog‘ida Bepul Reklama Kreditlari</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a href="/authentication/?plan=basic" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
+                TANLASH
+              </a>
+            </article>
+
+            <!-- SLIDE 3: BLAZE (FEATURED) -->
+            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#EBE4D5] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Blaze</h3>
+                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#111111] text-[#F5F1E8]">
+                    ENG OMMABOP
+                  </span>
+                </div>
+                <div class="mt-2 font-worn-display text-xl text-[#111111]">
+                  120,000 <span class="font-mono text-xs font-bold text-[#2A2824]">UZS / oyiga</span>
+                </div>
+
+                <hr class="border-t-2 border-[#111111] my-4" />
+
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Telegram Bot / Bazaviy Web-App + Hosting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Buyurtmalarni avtomatlashtirish (To‘liq)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Yuqori sifatli Mini App + Katalog + Admin Panel</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
+                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Bepul Reklama Kreditlari (Bonus kiritilgan)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a href="/authentication/?plan=blaze" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
+                TANLASH
+              </a>
+            </article>
+
+            <!-- SLIDE 4: PRO -->
+            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#FAF7F0] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Pro</h3>
+                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
+                    FULL + AI
+                  </span>
+                </div>
+                <div class="mt-2 font-worn-display text-xl text-[#111111]">
+                  300k–500k <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
+                </div>
+
+                <hr class="border-t-2 border-[#111111] my-4" />
+
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Telegram Bot / Bazaviy Web-App + Hosting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Buyurtmalarni avtomatlashtirish — <strong>AI (Beta)</strong></span>
+                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Yuqori sifatli Mini App (Pro) + Katalog + Admin Panel</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
+                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>Bepul Reklama Kreditlari (Katta bonus)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a href="/authentication/?plan=pro" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
+                TANLASH
+              </a>
+            </article>
+
+          </div>
         </div>
       </section>
 
@@ -894,6 +1121,97 @@
     }
     window.addEventListener('scroll', handleHeaderScroll, { passive: true });
     handleHeaderScroll();
+
+    // Mobile Tariff Comparison Auto-Carousel (5s per card, pauses while swiping/touching)
+    (function initMobileTariffCarousel() {
+      const track = document.getElementById('tariff-track');
+      const tabBtns = document.querySelectorAll('.tariff-tab-btn');
+      if (!track || !tabBtns.length) return;
+
+      let currentIndex = 0;
+      let autoTimer = null;
+      let isInteracting = false;
+      const totalSlides = tabBtns.length;
+
+      function updateActiveTab(index) {
+        currentIndex = index;
+        tabBtns.forEach((btn, i) => {
+          const bar = btn.querySelector('.tariff-bar');
+          if (i === index) {
+            btn.classList.remove('bg-[#FAF7F0]', 'text-[#111111]');
+            btn.classList.add('bg-[#111111]', 'text-[#F5F1E8]');
+            bar.classList.remove('w-0', 'bg-[#111111]', 'tariff-dot-progress');
+            bar.classList.add('bg-[#F5F1E8]');
+            void bar.offsetWidth; // restart 5s progress animation
+            if (!isInteracting) bar.classList.add('tariff-dot-progress');
+          } else {
+            btn.classList.remove('bg-[#111111]', 'text-[#F5F1E8]');
+            btn.classList.add('bg-[#FAF7F0]', 'text-[#111111]');
+            bar.classList.remove('tariff-dot-progress', 'bg-[#F5F1E8]');
+            bar.classList.add('w-0', 'bg-[#111111]');
+          }
+        });
+      }
+
+      function goToSlide(index) {
+        const slideWidth = track.clientWidth + 16; // card width + 1rem gap
+        track.scrollTo({ left: index * slideWidth, behavior: 'smooth' });
+        updateActiveTab(index);
+      }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        autoTimer = setInterval(() => {
+          if (isInteracting || window.innerWidth >= 768) return;
+          const next = (currentIndex + 1) % totalSlides;
+          goToSlide(next);
+        }, 5000);
+      }
+
+      function stopAutoPlay() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      // Click tab pill to jump directly
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.slide);
+          goToSlide(idx);
+          startAutoPlay();
+        });
+      });
+
+      // Sync active tab when user swipes manually
+      let scrollTimeout;
+      track.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          const slideWidth = track.clientWidth + 16;
+          const detectedIndex = Math.round(track.scrollLeft / slideWidth);
+          if (detectedIndex !== currentIndex && detectedIndex >= 0 && detectedIndex < totalSlides) {
+            updateActiveTab(detectedIndex);
+          }
+        }, 90);
+      }, { passive: true });
+
+      // Pause auto-advance while user is touching/swiping, resume after release
+      track.addEventListener('touchstart', () => {
+        isInteracting = true;
+        stopAutoPlay();
+      }, { passive: true });
+
+      track.addEventListener('touchend', () => {
+        isInteracting = false;
+        updateActiveTab(currentIndex);
+        startAutoPlay();
+      }, { passive: true });
+
+      updateActiveTab(0);
+      startAutoPlay();
+    })();
   </script>
 </body>
 </html>
