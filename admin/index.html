@@ -1170,28 +1170,28 @@
     // ========================================================================
     // 1. CONFIGURATION (Replace with your Firebase Config & Cloudflare Worker URL)
     // ========================================================================
-    const firebaseConfig = {
-      apiKey: "AIzaSyCu3EYefkYrRDskqIWqeyMxaWGlEIe7RXg",
-      authDomain: "pearlads-f7018.firebaseapp.com",
-      projectId: "pearlads-f7018",
-      storageBucket: "pearlads-f7018.firebasestorage.app",
-      messagingSenderId: "67374785504",
-      appId: "1:67374785504:web:b063d4750b6224fd7ec185"
+    const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCu3EYefkYrRDskqIWqeyMxaWGlEIe7RXg",
+    authDomain: "pearlads-f7018.firebaseapp.com",
+    projectId: "pearlads-f7018",
+    storageBucket: "pearlads-f7018.firebasestorage.app",
+    messagingSenderId: "67374785504",
+    appId: "1:67374785504:web:b063d4750b6224fd7ec185"
     };
-
-    let db = null;
-    let useLocalFallback = FIREBASE_CONFIG.apiKey === "AIzaSyCu3EYefkYrRDskqIWqeyMxaWGlEIe7RXg";
 
     const WORKER_URL = "https://admin.pearl-ads-uz.workers.dev/";
 
+    let db = null;
+    let useLocalFallback = !FIREBASE_CONFIG.apiKey;
+
     if (!useLocalFallback) {
-      try {
+    try {
         const app = initializeApp(FIREBASE_CONFIG);
         db = getFirestore(app);
-      } catch (e) {
+    } catch (e) {
         console.warn("Firebase init fallback:", e);
         useLocalFallback = true;
-      }
+    }
     }
 
     // ========================================================================
