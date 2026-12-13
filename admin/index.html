@@ -105,6 +105,115 @@
       letter-spacing: -0.025em;
     }
 
+    /* ========================================================================
+       MOBILE / SMALL WINDOW FULLSCREEN BLOCKER
+       ======================================================================== */
+    #mobile-blocker {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: #F5F1E8;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    @media (max-width: 1023px) {
+      #mobile-blocker {
+        display: flex;
+      }
+    }
+
+    /* ========================================================================
+       PC PASSWORD GATE (FULLSCREEN CENTERED, SMOOTH 1s REDDISH ERROR)
+       ======================================================================== */
+    #auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #F5F1E8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.35s ease,
+                  visibility 0.35s ease;
+    }
+
+    #auth-gate.is-error {
+      background-color: #F7D6D0;
+      animation: gateRedPulse 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes gateRedPulse {
+      0% {
+        background-color: #F5F1E8;
+        transform: translateX(0);
+      }
+      15% {
+        background-color: #F3C4BC;
+        transform: translateX(-7px);
+      }
+      30% {
+        background-color: #F5C9C2;
+        transform: translateX(7px);
+      }
+      45% {
+        background-color: #F3C4BC;
+        transform: translateX(-5px);
+      }
+      60% {
+        background-color: #F5C9C2;
+        transform: translateX(5px);
+      }
+      80% {
+        background-color: #F7D6D0;
+        transform: translateX(0);
+      }
+      100% {
+        background-color: #F5F1E8;
+        transform: translateX(0);
+      }
+    }
+
+    #auth-gate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .auth-input {
+      width: 100%;
+      background-color: #FAF7F0;
+      border: 2px solid #111111;
+      border-radius: 1rem;
+      padding: 0.9rem 1.1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111111;
+      outline: none;
+      text-align: center;
+      letter-spacing: 0.08em;
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .auth-input:focus {
+      box-shadow: 4px 4px 0px #111111;
+    }
+
+    .auth-input.is-error {
+      border-color: #B91C1C;
+      background-color: #FEE2E2;
+      color: #991B1B;
+      box-shadow: 4px 4px 0px #B91C1C;
+    }
+
     /* Editorial Brutalist Card */
     .editorial-card {
       background-color: var(--bg-beige-elevated);
@@ -290,6 +399,60 @@
   <div class="paper-grain" aria-hidden="true"></div>
 
   <!-- ========================================================================
+       FULLSCREEN MOBILE / SMALL WINDOW BLOCKER
+       ======================================================================== -->
+  <div id="mobile-blocker" aria-modal="true" role="dialog">
+    <div class="flex flex-col items-center max-w-xs">
+      <img
+        src="logo.webp"
+        alt="Pearl ADS"
+        class="h-14 w-14 object-contain grayscale contrast-125 mb-4"
+        onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/F5F1E8?text=P';"
+      />
+      <span class="font-worn-heading text-2xl tracking-tight text-[#111111] mb-4">
+        Pearl ADS
+      </span>
+      <p class="text-sm font-medium text-[#3A3732] leading-relaxed">
+        Admin must log in through PC.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FULLSCREEN CENTERED PC PASSWORD GATE
+       ======================================================================== -->
+  <div id="auth-gate" aria-modal="true" role="dialog">
+    <form onsubmit="verifyAdminPassword(event)" class="w-full max-w-sm flex flex-col items-center text-center">
+      <img
+        src="logo.webp"
+        alt="Pearl ADS"
+        class="h-12 w-12 object-contain grayscale contrast-125 mb-3"
+        onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/F5F1E8?text=P';"
+      />
+      <span class="font-worn-heading text-xl tracking-tight text-[#111111] mb-6">
+        Pearl ADS
+      </span>
+
+      <input
+        type="password"
+        id="admin-password-input"
+        required
+        autocomplete="current-password"
+        placeholder="Password"
+        oninput="clearPasswordError()"
+        class="auth-input mb-4"
+      />
+
+      <button
+        type="submit"
+        class="btn-ink w-full py-3.5 px-6 rounded-full font-worn-heading text-xs uppercase tracking-wider"
+      >
+        Enter
+      </button>
+    </form>
+  </div>
+
+  <!-- ========================================================================
        LEFT SIDEBAR (Always Visible, Fixed Width, Higher Z-Index than Workspace Modals)
        ======================================================================== -->
   <aside id="admin-sidebar" class="w-72 shrink-0 h-full bg-[#FAF7F0] border-r-2 border-[#111111] flex flex-col justify-between p-5 z-50 select-none">
@@ -297,7 +460,7 @@
       <!-- 1st Item: Pearl ADS Logo & Logo Text -->
       <div class="flex items-center gap-3 px-2 py-3 mb-6 border-b-2 border-[#111111]">
         <img
-          src="/logo.webp"
+          src="logo.webp"
           alt="Pearl ADS"
           class="h-9 w-9 object-contain grayscale contrast-125"
           onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/F5F1E8?text=P';"
@@ -784,7 +947,6 @@
 
     <!-- ======================================================================
          FULL-WORKSPACE MODAL 1: ADD NEW POTENTIAL CLIENT
-         (Covers entire workspace area excluding the left sidebar)
          ====================================================================== -->
     <div id="modal-add-potential" class="modal-backdrop fixed top-0 right-0 bottom-0 left-72 z-40 bg-[#F5F1E8]/95 backdrop-blur-md p-6 sm:p-10 overflow-y-auto flex items-center justify-center">
       <div class="modal-box editorial-card w-full max-w-2xl p-7 sm:p-10 bg-[#FAF7F0] shadow-[10px_10px_0px_#111111]">
@@ -833,7 +995,6 @@
 
     <!-- ======================================================================
          FULL-WORKSPACE MODAL 2: POTENTIAL CLIENT DETAILS (INLINE FIELD EDITING)
-         (Covers entire workspace area excluding the left sidebar)
          ====================================================================== -->
     <div id="modal-view-potential" class="modal-backdrop fixed top-0 right-0 bottom-0 left-72 z-40 bg-[#F5F1E8]/95 backdrop-blur-md p-6 sm:p-10 overflow-y-auto flex items-center justify-center">
       <div class="modal-box editorial-card w-full max-w-3xl p-7 sm:p-10 bg-[#FAF7F0] shadow-[10px_10px_0px_#111111]">
@@ -860,7 +1021,6 @@
 
     <!-- ======================================================================
          FULL-WORKSPACE MODAL 3: WORKING CLIENT DETAILS (LEFT INFO + RIGHT TASKS)
-         (Covers entire workspace area excluding the left sidebar)
          ====================================================================== -->
     <div id="modal-view-working" class="modal-backdrop fixed top-0 right-0 bottom-0 left-72 z-40 bg-[#F5F1E8] p-6 sm:p-10 overflow-y-auto">
       <div class="modal-box max-w-6xl mx-auto h-full flex flex-col">
@@ -923,7 +1083,6 @@
 
   <!-- ========================================================================
        COMPACT OVERLAY MODAL: ADD FINANCIAL GOAL
-       (Not full screen; darker overlay; clicking backdrop closes modal)
        ======================================================================== -->
   <div id="modal-add-goal" onclick="if(event.target === this) closeModal('modal-add-goal')" class="modal-backdrop fixed inset-0 z-50 bg-[#111111]/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="modal-box editorial-card w-full max-w-md p-7 bg-[#FAF7F0] shadow-[8px_8px_0px_#111111]">
@@ -958,8 +1117,41 @@
   </div>
 
   <!-- ========================================================================
-       FIREBASE SDK + ADMIN PANEL APPLICATION LOGIC
+       PASSWORD GATE & ADMIN PANEL APPLICATION LOGIC
        ======================================================================== -->
+  <script>
+    const ADMIN_ACCESS_KEY = "ocean2026";
+    let errorTimer = null;
+
+    window.verifyAdminPassword = function (e) {
+      e.preventDefault();
+      const gate = document.getElementById("auth-gate");
+      const input = document.getElementById("admin-password-input");
+
+      if (input.value === ADMIN_ACCESS_KEY) {
+        clearPasswordError();
+        gate.classList.add("unlocked");
+      } else {
+        gate.classList.remove("is-error");
+        input.classList.remove("is-error");
+        void gate.offsetWidth;
+        gate.classList.add("is-error");
+        input.classList.add("is-error");
+        input.value = "";
+        input.focus();
+
+        if (errorTimer) clearTimeout(errorTimer);
+        errorTimer = setTimeout(() => {
+          gate.classList.remove("is-error");
+        }, 1000);
+      }
+    };
+
+    window.clearPasswordError = function () {
+      document.getElementById("admin-password-input").classList.remove("is-error");
+    };
+  </script>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -978,18 +1170,17 @@
     // ========================================================================
     // 1. CONFIGURATION (Replace with your Firebase Config & Cloudflare Worker URL)
     // ========================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+    const firebaseConfig = {
+      apiKey: "AIzaSyPearlAdsPlaceholderKey",
+      authDomain: "pearl-ads.firebaseapp.com",
+      projectId: "pearl-ads",
+      storageBucket: "pearl-ads.appspot.com",
+      messagingSenderId: "100000000000",
+      appId: "1:100000000000:web:pearlads2026"
     };
 
-    const WORKER_URL = "https://pearl-ads-ai.YOUR_SUBDOMAIN.workers.dev";
+    const WORKER_URL = "https://admin.pearl-ads-uz.workers.dev/";
 
-    // Initialize Firebase with automatic local fallback if placeholder keys are still present
     let db = null;
     let useLocalFallback = FIREBASE_CONFIG.apiKey === "YOUR_FIREBASE_API_KEY";
 
@@ -1021,7 +1212,6 @@
       txType: "profit"
     };
 
-    // LocalStorage Fallback Sync Helper
     function loadLocalState() {
       const saved = localStorage.getItem("pearl_ads_admin_v1");
       if (saved) {
@@ -1057,7 +1247,6 @@
 
       document.getElementById("db-status-text").textContent = "FIREBASE LIVE";
 
-      // Potential Clients
       onSnapshot(query(collection(db, "admin_potential_clients"), orderBy("createdAt", "desc")), (snap) => {
         state.potentialClients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderPotentialClients();
@@ -1065,7 +1254,6 @@
         if (state.selectedPotentialId) renderPotentialDetailModal();
       });
 
-      // Working Clients
       onSnapshot(query(collection(db, "admin_working_clients"), orderBy("createdAt", "desc")), (snap) => {
         state.workingClients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderWorkingClients();
@@ -1073,37 +1261,31 @@
         if (state.selectedWorkingId) renderWorkingDetailModal();
       });
 
-      // Platform Registered Businesses ('businesses' or 'users' collection)
       onSnapshot(collection(db, "businesses"), (snap) => {
         state.platformBusinessesCount = snap.size;
         updateStatistics();
       });
 
-      // Platform Registered Publishers ('publishers' collection)
       onSnapshot(collection(db, "publishers"), (snap) => {
         state.platformPublishersCount = snap.size;
         updateStatistics();
       });
 
-      // Feedbacks
       onSnapshot(query(collection(db, "admin_feedbacks"), orderBy("createdAt", "desc")), (snap) => {
         state.feedbacks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderFeedbacks();
       });
 
-      // Financial Goals
       onSnapshot(query(collection(db, "admin_goals"), orderBy("createdAt", "desc")), (snap) => {
         state.goals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderFinances();
       });
 
-      // Financial Transactions
       onSnapshot(query(collection(db, "admin_transactions"), orderBy("createdAt", "desc")), (snap) => {
         state.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderFinances();
       });
 
-      // Brainstorming
       onSnapshot(query(collection(db, "admin_brainstorms"), orderBy("createdAt", "desc")), (snap) => {
         state.brainstorms = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderBrainstorms();
@@ -1124,7 +1306,7 @@
         if (data.result) return data.result;
         return null;
       } catch (err) {
-        console.warn("AI Worker unreachable, using fallback text:", err);
+        console.warn("AI Worker unreachable:", err);
         return null;
       }
     }
@@ -1139,7 +1321,6 @@
       document.querySelectorAll(".admin-section").forEach(sec => sec.classList.remove("active"));
       document.getElementById(`section-${sectionName}`).classList.add("active");
 
-      // Close workspace modals when switching sections
       closeModal("modal-add-potential");
       closeModal("modal-view-potential");
       closeModal("modal-view-working");
@@ -1182,7 +1363,6 @@
       document.getElementById("bar-fill-businesses").style.width = `${Math.max(8, (bizCount / maxVal) * 100)}%`;
       document.getElementById("bar-fill-publishers").style.width = `${Math.max(8, (pubCount / maxVal) * 100)}%`;
 
-      // Donut ratio
       const totalClients = workingCount + potentialCount;
       const workingPct = totalClients > 0 ? Math.round((workingCount / totalClients) * 100) : 0;
       const potentialPct = totalClients > 0 ? 100 - workingPct : 0;
@@ -1215,12 +1395,12 @@
         clientsData: allClients
       });
 
-      output.textContent = aiResponse || `Active focus across ${allClients.length} local businesses including retail, hospitality, and digital services in Central Asia.`;
+      output.textContent = aiResponse || `Active focus across ${allClients.length} local businesses in Central Asia.`;
       btn.disabled = false;
     };
 
     // ========================================================================
-    // 7. POTENTIAL CLIENTS (3 PER ROW, 1ST CARD = PLUS ICON, AI PARAPHRASE, INLINE EDIT)
+    // 7. POTENTIAL CLIENTS
     // ========================================================================
     window.renderPotentialClients = function () {
       const grid = document.getElementById("potential-grid");
@@ -1231,7 +1411,6 @@
         (c.description || "").toLowerCase().includes(q)
       );
 
-      // 1st item in 1st row is ALWAYS the Big Plus Card
       let html = `
         <button
           type="button"
@@ -1281,7 +1460,6 @@
       btn.disabled = true;
       btn.innerHTML = `<span>Paraphrasing...</span>`;
 
-      // AI paraphrases description to make it clearer
       const aiParaphrased = await callAiWorker({
         action: "paraphrase",
         text: rawDesc
@@ -1434,7 +1612,7 @@
     };
 
     // ========================================================================
-    // 8. WORKING CLIENTS (3 PER ROW, FULL-WORKSPACE SPLIT MODAL WITH TASKS)
+    // 8. WORKING CLIENTS
     // ========================================================================
     window.renderWorkingClients = function () {
       const grid = document.getElementById("working-grid");
@@ -1513,7 +1691,6 @@
         </div>
       `).join("");
 
-      // Right Side Tasks & Notes
       const tasks = client.tasks || [];
       const tasksListEl = document.getElementById("working-tasks-list");
 
@@ -1701,7 +1878,7 @@
     }
 
     // ========================================================================
-    // 10. FINANCES (TAB 1: GOALS + MODAL | TAB 2: TX INPUT & HISTORY | TAB 3: TOTALS)
+    // 10. FINANCES
     // ========================================================================
     window.switchFinanceTab = function (tab) {
       ["goals", "history", "overview"].forEach(t => {
@@ -1802,7 +1979,6 @@
     };
 
     function renderFinances() {
-      // Calculate totals strictly from transaction history
       let totalProfit = 0;
       let totalExpense = 0;
 
@@ -1813,12 +1989,10 @@
 
       const currentBalance = totalProfit - totalExpense;
 
-      // Update Tab 3 Big Numbers
       document.getElementById("fin-current-balance").textContent = `${currentBalance.toLocaleString("en-US")} UZS`;
       document.getElementById("fin-total-profit").textContent = `${totalProfit.toLocaleString("en-US")} UZS`;
       document.getElementById("fin-total-expense").textContent = `${totalExpense.toLocaleString("en-US")} UZS`;
 
-      // Update Tab 1 Goals Cards (with live funding progress against currentBalance)
       const goalsGrid = document.getElementById("goals-grid");
       if (state.goals.length === 0) {
         goalsGrid.innerHTML = `<div class="col-span-full editorial-card p-10 text-center bg-[#FAF7F0]"><p class="font-mono text-xs text-[#4A4741]">Click the plus button above to add a financial goal.</p></div>`;
@@ -1852,7 +2026,6 @@
         }).join("");
       }
 
-      // Update Tab 2 Transactions History
       const txList = document.getElementById("transactions-list");
       if (state.transactions.length === 0) {
         txList.innerHTML = `<div class="editorial-card p-8 text-center bg-[#FAF7F0]"><p class="font-mono text-xs text-[#4A4741]">No transactions recorded yet.</p></div>`;
@@ -1919,7 +2092,7 @@
 
       const item = {
         title: `AI Concept: ${topic}`,
-        note: result || "Partner with top 20 Tashkent Telegram channels for fixed-CPA creator bundles.",
+        note: result || "Partner with local UGC creators in Tashkent for fixed-CPA campaign bundles.",
         createdAt: Date.now()
       };
 
