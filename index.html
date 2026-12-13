@@ -573,8 +573,7 @@
           href="/authentication/"
           class="btn-ink px-10 sm:px-14 py-3.5 sm:py-4 rounded-full font-worn-heading text-sm sm:text-base uppercase tracking-[0.14em] inline-flex items-center gap-3 shadow-sm"
         >
-          <span>START</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span>BOSHLASH</span>
         </a>
       </div>
     </section>
@@ -587,9 +586,6 @@
 
         <!-- AUDIENCE SELECTOR TOOL ("Advertisers" vs "Publishers") -->
         <div class="flex flex-col items-center justify-center mb-14 sm:mb-20">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-[#4A4741] mb-4">
-            Yo‘nalishni tanlang / Выберите роль
-          </span>
 
           <div class="inline-flex p-1.5 rounded-full border-2 border-[#111111] bg-[#FAF7F0] w-full max-w-md">
             <button
@@ -598,7 +594,7 @@
               onclick="switchAudience('advertisers')"
               class="flex-1 py-3 px-4 sm:px-6 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 bg-[#111111] text-[#F5F1E8]"
             >
-              Advertisers
+              BIZNESLAR
             </button>
             <button
               id="btn-publishers"
@@ -606,7 +602,7 @@
               onclick="switchAudience('publishers')"
               class="flex-1 py-3 px-4 sm:px-6 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 text-[#111111] hover:bg-[#EBE4D5]"
             >
-              Publishers
+              KONTENTCHILAR
             </button>
           </div>
         </div>
@@ -618,7 +614,6 @@
           
           <!-- Section Header -->
           <div class="max-w-2xl mb-10 sm:mb-14">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#4A4741] mb-2">01 / Reklama beruvchilar uchun</p>
             <h2 class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
               Biz nima qilamiz
             </h2>
@@ -638,9 +633,6 @@
                   Toshkent, Samarqand, Farg‘ona vodiysi va butun Markaziy Osiyo bo‘ylab til, hudud va qiziqishlar asosida faqat maqsadli auditoriyaga reklama ko‘rsatamiz.
                 </p>
               </div>
-              <div class="mt-6 pt-4 border-t border-[#111111]/20 font-mono text-xs uppercase tracking-wider text-[#4A4741]">
-                UZ / RU / EN TARGETING
-              </div>
             </div>
 
             <!-- Point 2 -->
@@ -654,9 +646,7 @@
                   Soxta ko‘rishlar va botlardan himoyalangan tizim. Siz murojaat, buyurtma yoki tasdiqlangan harakat (CPA/CPC) uchun byudjet sarflaysiz.
                 </p>
               </div>
-              <div class="mt-6 pt-4 border-t border-[#111111]/20 font-mono text-xs uppercase tracking-wider text-[#4A4741]">
-                ANTI-FRAUD & CPA ENGINE
-              </div>
+            
             </div>
 
             <!-- Point 3 -->
@@ -670,9 +660,7 @@
                   O‘zbek va rus tillaridagi tabiiy kontent orqali brendingizga ishonch uyg‘otamiz. Mahalliy blogerlar va media maydonlarni bitta kabinetda boshqaring.
                 </p>
               </div>
-              <div class="mt-6 pt-4 border-t border-[#111111]/20 font-mono text-xs uppercase tracking-wider text-[#4A4741]">
-                NATIVE UGC & CREATORS
-              </div>
+            
             </div>
 
           </div>
@@ -680,9 +668,8 @@
           <!-- PRICING MODEL SECTION (Synced with Pricing Page Paid Tiers) -->
           <div class="border-t-2 border-[#111111] pt-16 sm:pt-20">
             <div class="max-w-2xl mb-10 sm:mb-14">
-              <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#4A4741] mb-2">02 / Tarif rejalari</p>
               <h2 class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
-                Pricing Model
+                TARIF REJALAR
               </h2>
             </div>
 
@@ -727,14 +714,17 @@
                   </ul>
                 </div>
 
-                <!-- Price at the bottom -->
-                <div class="pt-5 border-t border-[#111111]/25 flex items-baseline justify-between gap-2">
-                  <div>
+                <!-- Basic card bottom -->
+                <div class="pt-5 border-t border-[#111111]/25 flex flex-col items-center gap-3.5">
+                  <div class="text-center">
                     <span class="font-worn-display text-xl sm:text-2xl text-[#111111]">70,000</span>
                     <span class="font-mono text-xs font-bold text-[#4A4741]"> UZS / oyiga</span>
                   </div>
-                  <a href="/authentication/?plan=basic" class="font-mono text-xs font-bold uppercase underline underline-offset-4 hover:opacity-70 shrink-0">
-                    Tanlash →
+                  <a
+                    href="/authentication/?plan=basic"
+                    class="btn-ink w-full py-3 px-6 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider text-center block"
+                  >
+                    TANLASH
                   </a>
                 </div>
               </div>
@@ -777,14 +767,17 @@
                   </ul>
                 </div>
 
-                <!-- Price at the bottom -->
-                <div class="pt-5 border-t border-[#111111]/25 flex items-baseline justify-between gap-2">
-                  <div>
+                <!-- Blaze card bottom -->
+                <div class="pt-5 border-t border-[#111111]/25 flex flex-col items-center gap-3.5">
+                  <div class="text-center">
                     <span class="font-worn-display text-xl sm:text-2xl text-[#111111]">120,000</span>
                     <span class="font-mono text-xs font-bold text-[#4A4741]"> UZS / oyiga</span>
                   </div>
-                  <a href="/authentication/?plan=blaze" class="font-mono text-xs font-bold uppercase underline underline-offset-4 hover:opacity-70 shrink-0">
-                    Tanlash →
+                  <a
+                    href="/authentication/?plan=blaze"
+                    class="btn-ink w-full py-3 px-6 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider text-center block"
+                  >
+                    TANLASH
                   </a>
                 </div>
               </div>
@@ -827,14 +820,17 @@
                   </ul>
                 </div>
 
-                <!-- Price at the bottom -->
-                <div class="pt-5 border-t border-[#111111]/25 flex items-baseline justify-between gap-2">
-                  <div>
+                <!-- Pro card bottom -->
+                <div class="pt-5 border-t border-[#111111]/25 flex flex-col items-center gap-3.5">
+                  <div class="text-center">
                     <span class="font-worn-display text-lg sm:text-xl text-[#111111]">300k – 500k</span>
                     <span class="font-mono text-xs font-bold text-[#4A4741]"> UZS / oyiga</span>
                   </div>
-                  <a href="/authentication/?plan=pro" class="font-mono text-xs font-bold uppercase underline underline-offset-4 hover:opacity-70 shrink-0">
-                    Tanlash →
+                  <a
+                    href="/authentication/?plan=pro"
+                    class="btn-ink w-full py-3 px-6 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider text-center block"
+                  >
+                    TANLASH
                   </a>
                 </div>
               </div>
@@ -862,7 +858,6 @@
           
           <!-- Section Header -->
           <div class="max-w-2xl mb-10 sm:mb-14">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#4A4741] mb-2">01 / Nashriyotchilar va ijodkorlar uchun</p>
             <h2 class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
               Biz nima qilamiz
             </h2>
@@ -882,9 +877,6 @@
                   Global tarmoqlar Markaziy Osiyo trafikini arzon baholaydi. Biz esa o‘z auditoriyasiga munosib haq to‘laydigan mahalliy kompaniyalarni bevosita ulaymiz.
                 </p>
               </div>
-              <div class="mt-6 pt-4 border-t border-[#111111]/20 font-mono text-xs uppercase tracking-wider text-[#4A4741]">
-                DIRECT LOCAL DEMAND
-              </div>
             </div>
 
             <!-- Point 2 -->
@@ -897,9 +889,6 @@
                 <p class="text-sm sm:text-base text-[#3A3732] leading-relaxed">
                   Veb-sayt, Telegram kanal, mobil ilova yoki qisqa videolar (UGC) — har bir 1,000 ko‘rish, klik va harakat uchun shaffof stavkalar asosida daromad oling.
                 </p>
-              </div>
-              <div class="mt-6 pt-4 border-t border-[#111111]/20 font-mono text-xs uppercase tracking-wider text-[#4A4741]">
-                MULTI-FORMAT PAYOUTS
               </div>
             </div>
 
@@ -914,9 +903,6 @@
                   Murakkab SWIFT o‘tkazmalari va yuqori komissiyalarsiz. Ishlab topilgan mablag‘larni Uzcard, Humo yoki hisob raqamingizga tez yechib oling.
                 </p>
               </div>
-              <div class="mt-6 pt-4 border-t border-[#111111]/20 font-mono text-xs uppercase tracking-wider text-[#4A4741]">
-                INSTANT LOCAL PAYOUT
-              </div>
             </div>
 
           </div>
@@ -924,9 +910,8 @@
           <!-- PUBLISHER EARNINGS CALCULATOR WITH SLIDERS -->
           <div class="border-t-2 border-[#111111] pt-16 sm:pt-20">
             <div class="max-w-2xl mb-10 sm:mb-14">
-              <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#4A4741] mb-2">02 / Daromad kalkulyatori</p>
               <h2 class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
-                Qancha daromad olasiz?
+                Taxminan Qancha daromad olasiz?
               </h2>
             </div>
 
@@ -964,66 +949,10 @@
                     </div>
                   </div>
 
-                  <!-- Slider 2: Audience Engagement / CTR (%) -->
-                  <div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                      <label for="slider-ctr" class="font-worn-heading text-sm sm:text-base uppercase text-[#111111]">
-                        Auditoriya faolligi (CTR %)
-                      </label>
-                      <span id="val-ctr" class="font-worn-display text-xl sm:text-2xl text-[#111111]">
-                        2.5%
-                      </span>
-                    </div>
-                    <input
-                      id="slider-ctr"
-                      type="range"
-                      min="0.5"
-                      max="8.0"
-                      step="0.1"
-                      value="2.5"
-                      class="beige-slider"
-                      oninput="calculatePublisherEarnings()"
-                    />
-                    <div class="flex justify-between font-mono text-[11px] text-[#4A4741] mt-2">
-                      <span>0.5% (Past)</span>
-                      <span>2.5% (O‘rtacha)</span>
-                      <span>5.0% (Yuqori)</span>
-                      <span>8.0% (Faol)</span>
-                    </div>
-                  </div>
-
-                  <!-- Slider 3: Conversion Share (%) -->
-                  <div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                      <label for="slider-cpa" class="font-worn-heading text-sm sm:text-base uppercase text-[#111111]">
-                        Konversiya darajasi (CR %)
-                      </label>
-                      <span id="val-cpa" class="font-worn-display text-xl sm:text-2xl text-[#111111]">
-                        3.0%
-                      </span>
-                    </div>
-                    <input
-                      id="slider-cpa"
-                      type="range"
-                      min="0.5"
-                      max="10.0"
-                      step="0.5"
-                      value="3.0"
-                      class="beige-slider"
-                      oninput="calculatePublisherEarnings()"
-                    />
-                    <div class="flex justify-between font-mono text-[11px] text-[#4A4741] mt-2">
-                      <span>0.5%</span>
-                      <span>3.0%</span>
-                      <span>6.5%</span>
-                      <span>10.0%</span>
-                    </div>
-                  </div>
-
                   <!-- Metric Rates Reference Strip: CPM ($1.60), CPC ($0.05), CPA ($0.70), UGC 1K View ($0.70) -->
                   <div class="pt-4 border-t-2 border-[#111111]">
                     <p class="font-mono text-xs uppercase tracking-wider text-[#4A4741] mb-4">
-                      O‘rtacha stavkalar (Markaziy Osiyo bozori):
+                      O‘rtacha narxlar:
                     </p>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div class="p-3.5 rounded-xl border-2 border-[#111111] bg-[#F5F1E8]">
@@ -1057,15 +986,6 @@
                 <!-- Right Column: Live Payout Breakdown Box -->
                 <div class="lg:col-span-5 rounded-2xl border-2 border-[#111111] bg-[#111111] text-[#F5F1E8] p-6 sm:p-8 flex flex-col justify-between">
                   <div>
-                    <div class="flex items-center justify-between border-b border-[#F5F1E8]/20 pb-4 mb-6">
-                      <span class="font-mono text-xs uppercase tracking-widest text-[#DDD3BE]">
-                        Taxminiy oylik daromad
-                      </span>
-                      <span class="font-mono text-xs px-2.5 py-0.5 rounded-full border border-[#F5F1E8]/40">
-                        LIVE ESTIMATE
-                      </span>
-                    </div>
-
                     <!-- Primary Estimated Total -->
                     <div class="mb-6">
                       <div id="total-usd" class="font-worn-display text-4xl sm:text-5xl text-[#F5F1E8] tracking-tight">
@@ -1073,26 +993,6 @@
                       </div>
                       <div id="total-uzs" class="font-mono text-sm text-[#DDD3BE] mt-2">
                         ≈ 10,803,200 UZS / oyiga
-                      </div>
-                    </div>
-
-                    <!-- Individual Model Earnings Breakdown -->
-                    <div class="space-y-3 border-t border-[#F5F1E8]/20 pt-5 text-sm">
-                      <div class="flex items-center justify-between">
-                        <span class="text-[#DDD3BE] font-mono text-xs">CPM (Display / Banner):</span>
-                        <span id="earn-cpm" class="font-mono font-bold text-[#F5F1E8]">$400</span>
-                      </div>
-                      <div class="flex items-center justify-between">
-                        <span class="text-[#DDD3BE] font-mono text-xs">CPC (Kliklar bo‘yicha):</span>
-                        <span id="earn-cpc" class="font-mono font-bold text-[#F5F1E8]">$313</span>
-                      </div>
-                      <div class="flex items-center justify-between">
-                        <span class="text-[#DDD3BE] font-mono text-xs">CPA (Konversiyalar):</span>
-                        <span id="earn-cpa" class="font-mono font-bold text-[#F5F1E8]">$131</span>
-                      </div>
-                      <div class="flex items-center justify-between pt-2 border-t border-[#F5F1E8]/15">
-                        <span class="text-[#F5F1E8] font-mono text-xs font-bold">UGC 1,000 View Bonusi:</span>
-                        <span id="earn-ugc" class="font-mono font-bold text-[#F5F1E8]">$175</span>
                       </div>
                     </div>
                   </div>
@@ -1332,36 +1232,13 @@
     // 5. Publisher Earnings Calculator (Views, CPM $1.60, CPC $0.05, CPA $0.70, UGC $0.70/1K)
     function calculatePublisherEarnings() {
       const views = Number(document.getElementById('slider-views').value);
-      const ctr = Number(document.getElementById('slider-ctr').value);
-      const cr = Number(document.getElementById('slider-cpa').value);
-
-      // Update slider display values
       document.getElementById('val-views').textContent = views.toLocaleString('en-US');
-      document.getElementById('val-ctr').textContent = ctr.toFixed(1) + '%';
-      document.getElementById('val-cpa').textContent = cr.toFixed(1) + '%';
 
-      // Updated Rates
-      const cpmRate = 1.60;      // $1.60 per 1,000 impressions
-      const cpcRate = 0.05;      // $0.05 per click
-      const cpaRate = 0.70;      // $0.70 per conversion
-      const ugc1kRate = 0.70;    // $0.70 per 1,000 UGC views
+      const cpmRate = 1.60; // $1.60 per 1,000 views
       const usdToUzs = 12800;
 
-      // Calculations
-      const cpmEarnings = (views / 1000) * cpmRate;
-      const clicks = views * (ctr / 100);
-      const cpcEarnings = clicks * cpcRate;
-      const conversions = clicks * (cr / 100);
-      const cpaEarnings = conversions * cpaRate;
-      const ugcEarnings = (views / 1000) * ugc1kRate;
-
-      const combinedTotalUsd = Math.round(cpmEarnings + cpcEarnings + cpaEarnings);
+      const combinedTotalUsd = Math.round((views / 1000) * cpmRate);
       const combinedTotalUzs = Math.round(combinedTotalUsd * usdToUzs);
-
-      document.getElementById('earn-cpm').textContent = '$' + Math.round(cpmEarnings).toLocaleString('en-US');
-      document.getElementById('earn-cpc').textContent = '$' + Math.round(cpcEarnings).toLocaleString('en-US');
-      document.getElementById('earn-cpa').textContent = '$' + Math.round(cpaEarnings).toLocaleString('en-US');
-      document.getElementById('earn-ugc').textContent = '$' + Math.round(ugcEarnings).toLocaleString('en-US');
 
       document.getElementById('total-usd').textContent = '$' + combinedTotalUsd.toLocaleString('en-US');
       document.getElementById('total-uzs').textContent = '≈ ' + combinedTotalUzs.toLocaleString('en-US') + ' UZS / oyiga';
