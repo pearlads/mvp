@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pearl ADS | Admin Panel</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Exact Match with Landing Page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Oswald:wght@600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beige: {
+              50: '#FAF8F3',
+              100: '#F5F1E8',
+              200: '#EBE4D5',
+              300: '#DDD3BE',
+            },
+            ink: {
+              900: '#111111',
+              800: '#1E1E1E',
+              600: '#4A4741',
+              400: '#7D786E',
+            }
+          },
+          fontFamily: {
+            display: ['"Unbounded"', '"Oswald"', 'sans-serif'],
+            editorial: ['"Oswald"', '"Unbounded"', 'sans-serif'],
+            sans: ['"Golos Text"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-beige: #F5F1E8;
+      --bg-beige-elevated: #FAF7F0;
+      --bg-beige-dark: #E8E1D3;
+      --ink-black: #111111;
+      --ink-muted: #4A4741;
+      --ink-subtle: #78736A;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-beige);
+      color: var(--ink-black);
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    ::selection {
+      background-color: var(--ink-black);
+      color: var(--bg-beige);
+    }
+
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.04;
+      background-image: radial-gradient(#111111 0.65px, transparent 0.65px), radial-gradient(#111111 0.5px, #F5F1E8 0.5px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    .font-worn-display {
+      font-family: 'Unbounded', 'Oswald', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      filter: url(#worn-ink-filter);
+      text-shadow: 1px 1px 0px rgba(17, 17, 17, 0.12);
+    }
+
+    .font-worn-heading {
+      font-family: 'Unbounded', 'Oswald', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    /* Editorial Brutalist Card */
+    .editorial-card {
+      background-color: var(--bg-beige-elevated);
+      border: 2px solid var(--ink-black);
+      border-radius: 1.25rem;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .editorial-card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 6px 6px 0px var(--ink-black);
+    }
+
+    /* Primary Ink Button */
+    .btn-ink {
+      background-color: var(--ink-black);
+      color: var(--bg-beige);
+      border: 2px solid var(--ink-black);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.18s ease,
+                  color 0.18s ease,
+                  box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-ink:hover {
+      background-color: var(--bg-beige);
+      color: var(--ink-black);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 var(--ink-black);
+    }
+
+    .btn-ink:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 0 var(--ink-black);
+    }
+
+    /* Custom Form Fields (Never Basic HTML look) */
+    .custom-field {
+      width: 100%;
+      background-color: var(--bg-beige);
+      border: 2px solid var(--ink-black);
+      border-radius: 1rem;
+      padding: 0.85rem 1.1rem;
+      font-family: 'Golos Text', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-black);
+      outline: none;
+      transition: box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .custom-field:focus {
+      background-color: var(--bg-beige-elevated);
+      box-shadow: 4px 4px 0px var(--ink-black);
+    }
+
+    .custom-field::placeholder {
+      color: var(--ink-subtle);
+    }
+
+    /* Sidebar Navigation Item */
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      border-radius: 1rem;
+      border: 2px solid transparent;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: -0.01em;
+      color: var(--ink-black);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-beige-dark);
+    }
+
+    .nav-item.active {
+      background-color: var(--ink-black);
+      color: var(--bg-beige);
+      border-color: var(--ink-black);
+      box-shadow: 4px 4px 0px rgba(17, 17, 17, 0.22);
+    }
+
+    /* Custom Checkbox */
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--ink-black);
+      border-radius: 0.45rem;
+      background-color: var(--bg-beige);
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .custom-check::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      transform: scale(0);
+      background-color: var(--bg-beige);
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      transition: transform 0.15s ease-in-out;
+    }
+
+    .custom-check:checked {
+      background-color: var(--ink-black);
+    }
+
+    .custom-check:checked::before {
+      transform: scale(1);
+    }
+
+    /* Section Reveal Animation */
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+      animation: panelFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Modal Backdrop & Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      transform: scale(0.96) translateY(10px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body class="flex h-screen w-screen overflow-hidden">
+
+  <!-- Worn Ink SVG Filter -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="worn-ink-filter" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.25" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Subtle Paper Grain -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       LEFT SIDEBAR (Always Visible, Fixed Width, Higher Z-Index than Workspace Modals)
+       ======================================================================== -->
+  <aside id="admin-sidebar" class="w-72 shrink-0 h-full bg-[#FAF7F0] border-r-2 border-[#111111] flex flex-col justify-between p-5 z-50 select-none">
+    <div>
+      <!-- 1st Item: Pearl ADS Logo & Logo Text -->
+      <div class="flex items-center gap-3 px-2 py-3 mb-6 border-b-2 border-[#111111]">
+        <img
+          src="/logo.webp"
+          alt="Pearl ADS"
+          class="h-9 w-9 object-contain grayscale contrast-125"
+          onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/F5F1E8?text=P';"
+        />
+        <span class="font-worn-heading text-xl tracking-tight text-[#111111]">
+          Pearl ADS
+        </span>
+      </div>
+
+      <!-- Navigation Section Titles with Custom Icons on the Left -->
+      <nav class="space-y-2" aria-label="Admin Navigation">
+        <button type="button" onclick="switchSection('statistics')" id="nav-statistics" class="nav-item active">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="12" width="4" height="9" rx="1"></rect>
+            <rect x="10" y="7" width="4" height="14" rx="1"></rect>
+            <rect x="17" y="3" width="4" height="18" rx="1"></rect>
+          </svg>
+          <span>Statistics</span>
+        </button>
+
+        <button type="button" onclick="switchSection('potential')" id="nav-potential" class="nav-item">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+          </svg>
+          <span>Potential Clients</span>
+        </button>
+
+        <button type="button" onclick="switchSection('working')" id="nav-working" class="nav-item">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            <line x1="2" y1="13" x2="22" y2="13"></line>
+          </svg>
+          <span>Working Clients</span>
+        </button>
+
+        <button type="button" onclick="switchSection('feedbacks')" id="nav-feedbacks" class="nav-item">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <line x1="8" y1="9" x2="16" y2="9"></line>
+            <line x1="8" y1="13" x2="13" y2="13"></line>
+          </svg>
+          <span>Feedbacks</span>
+        </button>
+
+        <button type="button" onclick="switchSection('finances')" id="nav-finances" class="nav-item">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <circle cx="12" cy="12" r="3"></circle>
+            <line x1="6" y1="9" x2="6" y2="15"></line>
+            <line x1="18" y1="9" x2="18" y2="15"></line>
+          </svg>
+          <span>Finances</span>
+        </button>
+
+        <button type="button" onclick="switchSection('brainstorming')" id="nav-brainstorming" class="nav-item">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+            <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"></path>
+          </svg>
+          <span>Brainstorming</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Connection Status Pill -->
+    <div class="p-3.5 rounded-2xl border-2 border-[#111111] bg-[#F5F1E8] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span id="db-status-dot" class="w-2.5 h-2.5 rounded-full bg-[#111111] animate-pulse"></span>
+        <span id="db-status-text" class="font-mono text-xs font-bold uppercase text-[#111111]">LIVE SYNC</span>
+      </div>
+      <span class="font-mono text-[11px] text-[#4A4741]">2026</span>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE AREA (Right of Sidebar)
+       ======================================================================== -->
+  <main id="workspace-area" class="relative flex-1 h-full overflow-y-auto bg-[#F5F1E8] p-6 sm:p-10">
+
+    <!-- ======================================================================
+         SECTION 1: STATISTICS
+         ====================================================================== -->
+    <section id="section-statistics" class="admin-section active max-w-7xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <h1 class="font-worn-display text-3xl sm:text-4xl uppercase text-[#111111]">Statistics</h1>
+        <button type="button" onclick="generateAiNicheSummary()" id="btn-refresh-niches" class="btn-ink px-5 py-2.5 rounded-full font-worn-heading text-xs uppercase tracking-wider inline-flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>AI Niche Analysis</span>
+        </button>
+      </div>
+
+      <!-- 4 Core Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+        <div class="editorial-card p-6 bg-[#FAF7F0]">
+          <span class="font-mono text-xs uppercase text-[#4A4741]">Working Clients</span>
+          <div id="stat-working-count" class="font-worn-display text-4xl sm:text-5xl text-[#111111] mt-3">0</div>
+        </div>
+
+        <div class="editorial-card p-6 bg-[#FAF7F0]">
+          <span class="font-mono text-xs uppercase text-[#4A4741]">Potential Clients</span>
+          <div id="stat-potential-count" class="font-worn-display text-4xl sm:text-5xl text-[#111111] mt-3">0</div>
+        </div>
+
+        <div class="editorial-card p-6 bg-[#EBE4D5]">
+          <span class="font-mono text-xs uppercase text-[#111111] font-bold">Platform Businesses</span>
+          <div id="stat-platform-businesses" class="font-worn-display text-4xl sm:text-5xl text-[#111111] mt-3">0</div>
+        </div>
+
+        <div class="editorial-card p-6 bg-[#EBE4D5]">
+          <span class="font-mono text-xs uppercase text-[#111111] font-bold">Platform Publishers</span>
+          <div id="stat-platform-publishers" class="font-worn-display text-4xl sm:text-5xl text-[#111111] mt-3">0</div>
+        </div>
+      </div>
+
+      <!-- Diagrams & AI Niche Summary Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Visual Bar Diagram Card -->
+        <div class="lg:col-span-6 editorial-card p-7 bg-[#FAF7F0] flex flex-col justify-between">
+          <div>
+            <h2 class="font-worn-heading text-lg uppercase text-[#111111] mb-6">Network Distribution</h2>
+            <div class="space-y-5">
+              <div>
+                <div class="flex justify-between font-mono text-xs font-bold mb-1.5">
+                  <span>WORKING CLIENTS</span>
+                  <span id="bar-label-working">0</span>
+                </div>
+                <div class="w-full h-6 rounded-full border-2 border-[#111111] bg-[#F5F1E8] overflow-hidden p-0.5">
+                  <div id="bar-fill-working" class="h-full bg-[#111111] rounded-full transition-all duration-500" style="width: 10%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono text-xs font-bold mb-1.5">
+                  <span>POTENTIAL CLIENTS</span>
+                  <span id="bar-label-potential">0</span>
+                </div>
+                <div class="w-full h-6 rounded-full border-2 border-[#111111] bg-[#F5F1E8] overflow-hidden p-0.5">
+                  <div id="bar-fill-potential" class="h-full bg-[#111111] rounded-full transition-all duration-500" style="width: 10%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono text-xs font-bold mb-1.5">
+                  <span>REGISTERED BUSINESSES</span>
+                  <span id="bar-label-businesses">0</span>
+                </div>
+                <div class="w-full h-6 rounded-full border-2 border-[#111111] bg-[#F5F1E8] overflow-hidden p-0.5">
+                  <div id="bar-fill-businesses" class="h-full bg-[#111111] rounded-full transition-all duration-500" style="width: 10%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono text-xs font-bold mb-1.5">
+                  <span>REGISTERED PUBLISHERS</span>
+                  <span id="bar-label-publishers">0</span>
+                </div>
+                <div class="w-full h-6 rounded-full border-2 border-[#111111] bg-[#F5F1E8] overflow-hidden p-0.5">
+                  <div id="bar-fill-publishers" class="h-full bg-[#111111] rounded-full transition-all duration-500" style="width: 10%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Ratio Ring Diagram + AI Niches Summary -->
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          
+          <!-- Custom SVG Donut Diagram -->
+          <div class="editorial-card p-6 bg-[#FAF7F0] flex items-center gap-6">
+            <svg id="ratio-donut" class="w-28 h-28 shrink-0 -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#DDD3BE" stroke-width="14"></circle>
+              <circle id="donut-working-arc" cx="50" cy="50" r="38" fill="none" stroke="#111111" stroke-width="14" stroke-dasharray="238.76" stroke-dashoffset="120" stroke-linecap="round"></circle>
+            </svg>
+            <div class="space-y-2">
+              <h3 class="font-worn-heading text-base uppercase text-[#111111]">Conversion Ratio</h3>
+              <div class="flex items-center gap-2 font-mono text-xs">
+                <span class="w-3 h-3 rounded-full bg-[#111111] inline-block"></span>
+                <span id="donut-working-pct">Working: 0%</span>
+              </div>
+              <div class="flex items-center gap-2 font-mono text-xs">
+                <span class="w-3 h-3 rounded-full bg-[#DDD3BE] border border-[#111111] inline-block"></span>
+                <span id="donut-potential-pct">Potential: 0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Summary Card -->
+          <div class="editorial-card p-6 bg-[#111111] text-[#F5F1E8] flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-worn-heading text-sm uppercase tracking-wider text-[#F5F1E8]">AI Client Niches Summary</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-[#F5F1E8]/40 text-[#DDD3BE]">GEMINI AI</span>
+              </div>
+              <p id="ai-niche-summary-text" class="text-sm text-[#EBE4D5] leading-relaxed">
+                Click AI Niche Analysis to generate a summary of active and potential business niches.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: POTENTIAL CLIENTS
+         ====================================================================== -->
+    <section id="section-potential" class="admin-section max-w-7xl mx-auto">
+      <!-- Top Center Searchbox -->
+      <div class="max-w-xl mx-auto mb-10">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-5 h-5 text-[#111111] absolute left-4 pointer-events-none"></i>
+          <input
+            type="text"
+            id="search-potential"
+            oninput="renderPotentialClients()"
+            placeholder="Search potential clients by name or description..."
+            class="custom-field pl-12 pr-5 rounded-full bg-[#FAF7F0]"
+          />
+        </div>
+      </div>
+
+      <!-- 3 Cards Per Row Grid (1st item in 1st row is always Big Plus Card) -->
+      <div id="potential-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically rendered with Plus Card first -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: WORKING CLIENTS
+         ====================================================================== -->
+    <section id="section-working" class="admin-section max-w-7xl mx-auto">
+      <!-- Top Center Searchbox -->
+      <div class="max-w-xl mx-auto mb-10">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-5 h-5 text-[#111111] absolute left-4 pointer-events-none"></i>
+          <input
+            type="text"
+            id="search-working"
+            oninput="renderWorkingClients()"
+            placeholder="Search working clients by name or description..."
+            class="custom-field pl-12 pr-5 rounded-full bg-[#FAF7F0]"
+          />
+        </div>
+      </div>
+
+      <!-- 3 Cards Per Row Grid -->
+      <div id="working-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: FEEDBACKS
+         ====================================================================== -->
+    <section id="section-feedbacks" class="admin-section max-w-4xl mx-auto">
+      <!-- Top Center Attractive Commentbox -->
+      <div class="editorial-card p-6 sm:p-8 bg-[#FAF7F0] mb-10">
+        <h2 class="font-worn-heading text-lg uppercase text-[#111111] mb-4">Report Issue or Feedback</h2>
+        <form onsubmit="submitFeedback(event)" class="space-y-4">
+          <!-- Custom Tag Selector Pills -->
+          <div class="flex flex-wrap gap-2" id="feedback-tag-group">
+            <button type="button" onclick="selectFeedbackTag('Bug')" data-tag="Bug" class="fb-tag-btn px-4 py-1.5 rounded-full border-2 border-[#111111] bg-[#111111] text-[#F5F1E8] font-mono text-xs font-bold uppercase cursor-pointer">Bug</button>
+            <button type="button" onclick="selectFeedbackTag('UI / UX')" data-tag="UI / UX" class="fb-tag-btn px-4 py-1.5 rounded-full border-2 border-[#111111] bg-[#F5F1E8] text-[#111111] font-mono text-xs font-bold uppercase cursor-pointer">UI / UX</button>
+            <button type="button" onclick="selectFeedbackTag('Feature')" data-tag="Feature" class="fb-tag-btn px-4 py-1.5 rounded-full border-2 border-[#111111] bg-[#F5F1E8] text-[#111111] font-mono text-xs font-bold uppercase cursor-pointer">Feature</button>
+            <button type="button" onclick="selectFeedbackTag('Urgent')" data-tag="Urgent" class="fb-tag-btn px-4 py-1.5 rounded-full border-2 border-[#111111] bg-[#F5F1E8] text-[#111111] font-mono text-xs font-bold uppercase cursor-pointer">Urgent</button>
+          </div>
+
+          <textarea
+            id="feedback-input"
+            rows="3"
+            required
+            placeholder="Write bug report, website issue, or admin feedback..."
+            class="custom-field resize-none"
+          ></textarea>
+
+          <div class="flex justify-end">
+            <button type="submit" class="btn-ink px-7 py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider">
+              Post Feedback
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Feedbacks List -->
+      <div id="feedbacks-list" class="space-y-4">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: FINANCES
+         ====================================================================== -->
+    <section id="section-finances" class="admin-section max-w-6xl mx-auto">
+      <!-- Top Tab Chooser + Plus Icon Next to It -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <div class="inline-flex p-1.5 rounded-full border-2 border-[#111111] bg-[#FAF7F0]">
+          <button
+            type="button"
+            id="fin-tab-btn-goals"
+            onclick="switchFinanceTab('goals')"
+            class="py-2.5 px-5 sm:px-7 rounded-full font-worn-heading text-xs uppercase tracking-wider transition-all bg-[#111111] text-[#F5F1E8]"
+          >
+            Financial Goals
+          </button>
+          <button
+            type="button"
+            id="fin-tab-btn-history"
+            onclick="switchFinanceTab('history')"
+            class="py-2.5 px-5 sm:px-7 rounded-full font-worn-heading text-xs uppercase tracking-wider transition-all text-[#111111] hover:bg-[#EBE4D5]"
+          >
+            Transactions
+          </button>
+          <button
+            type="button"
+            id="fin-tab-btn-overview"
+            onclick="switchFinanceTab('overview')"
+            class="py-2.5 px-5 sm:px-7 rounded-full font-worn-heading text-xs uppercase tracking-wider transition-all text-[#111111] hover:bg-[#EBE4D5]"
+          >
+            Company Balance
+          </button>
+        </div>
+
+        <!-- Plus Icon Button Next to Tab Chooser (Opens Goal Adding Modal) -->
+        <button
+          type="button"
+          onclick="openGoalModal()"
+          title="Add Financial Goal"
+          class="w-12 h-12 rounded-full border-2 border-[#111111] bg-[#111111] text-[#F5F1E8] hover:bg-[#F5F1E8] hover:text-[#111111] flex items-center justify-center transition-all cursor-pointer"
+        >
+          <i data-lucide="plus" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- TAB 1: FINANCIAL GOALS -->
+      <div id="fin-panel-goals" class="fin-panel">
+        <div id="goals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically rendered financial goals -->
+        </div>
+      </div>
+
+      <!-- TAB 2: TRANSACTIONS INPUT & HISTORY -->
+      <div id="fin-panel-history" class="fin-panel hidden">
+        <!-- Custom Transaction Input Box -->
+        <div class="editorial-card p-6 sm:p-8 bg-[#FAF7F0] mb-8">
+          <form onsubmit="addTransaction(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <!-- Custom Expense / Profit Toggle Switch -->
+            <div class="md:col-span-4">
+              <label class="block font-mono text-xs font-bold uppercase mb-2">Type</label>
+              <div class="grid grid-cols-2 p-1 rounded-2xl border-2 border-[#111111] bg-[#F5F1E8]">
+                <button
+                  type="button"
+                  id="tx-type-profit"
+                  onclick="setTxType('profit')"
+                  class="py-2.5 rounded-xl font-worn-heading text-xs uppercase bg-[#111111] text-[#F5F1E8] transition-all cursor-pointer"
+                >
+                  + Profit
+                </button>
+                <button
+                  type="button"
+                  id="tx-type-expense"
+                  onclick="setTxType('expense')"
+                  class="py-2.5 rounded-xl font-worn-heading text-xs uppercase text-[#111111] transition-all cursor-pointer"
+                >
+                  - Expense
+                </button>
+              </div>
+            </div>
+
+            <!-- Sum Input -->
+            <div class="md:col-span-3">
+              <label class="block font-mono text-xs font-bold uppercase mb-2">Sum (UZS)</label>
+              <input
+                type="number"
+                id="tx-amount"
+                min="1"
+                step="any"
+                required
+                placeholder="500000"
+                class="custom-field"
+              />
+            </div>
+
+            <!-- Required Comment -->
+            <div class="md:col-span-5">
+              <label class="block font-mono text-xs font-bold uppercase mb-2">Comment (Reason / Source)</label>
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="tx-comment"
+                  required
+                  placeholder="Client payment or server expense..."
+                  class="custom-field"
+                />
+                <button type="submit" class="btn-ink px-6 rounded-2xl font-worn-heading text-xs uppercase shrink-0">
+                  Add
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Transactions History List -->
+        <div id="transactions-list" class="space-y-3">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+
+      <!-- TAB 3: OVERALL NUMBERS -->
+      <div id="fin-panel-overview" class="fin-panel hidden">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Currently Have in Company Name -->
+          <div class="editorial-card p-8 bg-[#111111] text-[#F5F1E8]">
+            <span class="font-mono text-xs uppercase tracking-wider text-[#DDD3BE]">Current Company Balance</span>
+            <div id="fin-current-balance" class="font-worn-display text-3xl sm:text-4xl text-[#F5F1E8] mt-4 break-words">
+              0 UZS
+            </div>
+          </div>
+
+          <!-- Overall Made (All Profits) -->
+          <div class="editorial-card p-8 bg-[#FAF7F0]">
+            <span class="font-mono text-xs uppercase tracking-wider text-[#4A4741]">Total Made (Profits)</span>
+            <div id="fin-total-profit" class="font-worn-display text-3xl sm:text-4xl text-[#111111] mt-4 break-words">
+              0 UZS
+            </div>
+          </div>
+
+          <!-- Total Invested (All Expenses) -->
+          <div class="editorial-card p-8 bg-[#EBE4D5]">
+            <span class="font-mono text-xs uppercase tracking-wider text-[#111111] font-bold">Total Invested (Expenses)</span>
+            <div id="fin-total-expense" class="font-worn-display text-3xl sm:text-4xl text-[#111111] mt-4 break-words">
+              0 UZS
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: BRAINSTORMING
+         ====================================================================== -->
+    <section id="section-brainstorming" class="admin-section max-w-5xl mx-auto">
+      <div class="editorial-card p-6 sm:p-8 bg-[#FAF7F0] mb-8">
+        <form onsubmit="addBrainstormIdea(event)" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input
+              type="text"
+              id="brain-title"
+              required
+              placeholder="Idea or campaign title..."
+              class="custom-field"
+            />
+            <input
+              type="text"
+              id="brain-note"
+              required
+              placeholder="Quick concept note..."
+              class="custom-field md:col-span-2"
+            />
+          </div>
+          <div class="flex flex-wrap items-center justify-end gap-3">
+            <button type="button" onclick="generateAiBrainstorm()" id="btn-ai-brainstorm" class="px-5 py-2.5 rounded-full border-2 border-[#111111] bg-[#EBE4D5] text-[#111111] font-worn-heading text-xs uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#111111] hover:text-[#F5F1E8] transition-colors cursor-pointer">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>AI Spark</span>
+            </button>
+            <button type="submit" class="btn-ink px-7 py-2.5 rounded-full font-worn-heading text-xs uppercase tracking-wider">
+              Save Idea
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="brainstorm-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FULL-WORKSPACE MODAL 1: ADD NEW POTENTIAL CLIENT
+         (Covers entire workspace area excluding the left sidebar)
+         ====================================================================== -->
+    <div id="modal-add-potential" class="modal-backdrop fixed top-0 right-0 bottom-0 left-72 z-40 bg-[#F5F1E8]/95 backdrop-blur-md p-6 sm:p-10 overflow-y-auto flex items-center justify-center">
+      <div class="modal-box editorial-card w-full max-w-2xl p-7 sm:p-10 bg-[#FAF7F0] shadow-[10px_10px_0px_#111111]">
+        <div class="flex items-center justify-between pb-5 mb-6 border-b-2 border-[#111111]">
+          <h2 class="font-worn-display text-2xl uppercase text-[#111111]">New Potential Client</h2>
+          <button type="button" onclick="closeModal('modal-add-potential')" class="w-10 h-10 rounded-full border-2 border-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-[#F5F1E8] transition-colors cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form onsubmit="createPotentialClient(event)" class="space-y-5">
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-2">Business Name</label>
+            <input type="text" id="new-pot-name" required placeholder="e.g. Samarkand Coffee Roasters" class="custom-field" />
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-2">Instagram or Telegram Link (Required)</label>
+            <input type="text" id="new-pot-link" required placeholder="https://t.me/username or @instagram" class="custom-field" />
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-2">Phone / Contact (Optional)</label>
+            <input type="text" id="new-pot-contact" placeholder="+998 90 123 45 67" class="custom-field" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="font-mono text-xs font-bold uppercase">Description (AI Auto-Paraphrases on Save)</label>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[#111111] text-[#F5F1E8]">AI ENHANCED</span>
+            </div>
+            <textarea id="new-pot-desc" rows="4" required placeholder="Raw notes about their business, audience, and ad needs..." class="custom-field resize-none"></textarea>
+          </div>
+
+          <div class="pt-3 flex items-center justify-end gap-3">
+            <button type="button" onclick="closeModal('modal-add-potential')" class="px-6 py-3 rounded-full border-2 border-[#111111] font-worn-heading text-xs uppercase cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" id="btn-save-potential" class="btn-ink px-8 py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider inline-flex items-center gap-2">
+              <span>Save & Paraphrase</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         FULL-WORKSPACE MODAL 2: POTENTIAL CLIENT DETAILS (INLINE FIELD EDITING)
+         (Covers entire workspace area excluding the left sidebar)
+         ====================================================================== -->
+    <div id="modal-view-potential" class="modal-backdrop fixed top-0 right-0 bottom-0 left-72 z-40 bg-[#F5F1E8]/95 backdrop-blur-md p-6 sm:p-10 overflow-y-auto flex items-center justify-center">
+      <div class="modal-box editorial-card w-full max-w-3xl p-7 sm:p-10 bg-[#FAF7F0] shadow-[10px_10px_0px_#111111]">
+        <div class="flex items-center justify-between pb-5 mb-6 border-b-2 border-[#111111]">
+          <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full border-2 border-[#111111] bg-[#EBE4D5]">Potential Client Profile</span>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="promoteToWorkingClient()" class="btn-ink px-4 py-2 rounded-full font-worn-heading text-xs uppercase tracking-wider">
+              Move to Working
+            </button>
+            <button type="button" onclick="deleteCurrentPotentialClient()" class="w-10 h-10 rounded-full border-2 border-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-[#F5F1E8] transition-colors cursor-pointer" title="Delete Client">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="closeModal('modal-view-potential')" class="w-10 h-10 rounded-full border-2 border-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-[#F5F1E8] transition-colors cursor-pointer">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="potential-detail-fields" class="space-y-5">
+          <!-- Inline editable rows rendered via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         FULL-WORKSPACE MODAL 3: WORKING CLIENT DETAILS (LEFT INFO + RIGHT TASKS)
+         (Covers entire workspace area excluding the left sidebar)
+         ====================================================================== -->
+    <div id="modal-view-working" class="modal-backdrop fixed top-0 right-0 bottom-0 left-72 z-40 bg-[#F5F1E8] p-6 sm:p-10 overflow-y-auto">
+      <div class="modal-box max-w-6xl mx-auto h-full flex flex-col">
+        <!-- Top Header -->
+        <div class="flex items-center justify-between pb-5 mb-6 border-b-2 border-[#111111]">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-[#111111] text-[#F5F1E8]">Active Partner</span>
+            <h2 id="working-modal-title" class="font-worn-display text-2xl uppercase text-[#111111]">Client</h2>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="deleteCurrentWorkingClient()" class="w-10 h-10 rounded-full border-2 border-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-[#F5F1E8] transition-colors cursor-pointer" title="Delete Client">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="closeModal('modal-view-working')" class="w-10 h-10 rounded-full border-2 border-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-[#F5F1E8] transition-colors cursor-pointer">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Split Grid: Left = Business Client Info | Right = Tasks & Notes -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
+          <!-- Left Side: Business Info with Inline Edit Icons -->
+          <div class="lg:col-span-6 editorial-card p-6 sm:p-7 bg-[#FAF7F0] space-y-5 h-fit">
+            <h3 class="font-worn-heading text-base uppercase text-[#111111] border-b-2 border-[#111111] pb-3">Business Information</h3>
+            <div id="working-detail-fields" class="space-y-4">
+              <!-- Dynamically rendered inline editable fields -->
+            </div>
+          </div>
+
+          <!-- Right Side: Tasks & Notes -->
+          <div class="lg:col-span-6 editorial-card p-6 sm:p-7 bg-[#FAF7F0] flex flex-col justify-between">
+            <div>
+              <h3 class="font-worn-heading text-base uppercase text-[#111111] border-b-2 border-[#111111] pb-3 mb-5">Tasks & Notes</h3>
+
+              <!-- Add New Task/Note Form -->
+              <form onsubmit="addWorkingTask(event)" class="flex gap-2 mb-6">
+                <input
+                  type="text"
+                  id="new-working-task-input"
+                  required
+                  placeholder="Add new task or note..."
+                  class="custom-field"
+                />
+                <button type="submit" class="btn-ink px-5 rounded-2xl font-worn-heading text-xs uppercase shrink-0">
+                  Add
+                </button>
+              </form>
+
+              <!-- Tasks Checklist -->
+              <div id="working-tasks-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+                <!-- Dynamically rendered tasks -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================
+       COMPACT OVERLAY MODAL: ADD FINANCIAL GOAL
+       (Not full screen; darker overlay; clicking backdrop closes modal)
+       ======================================================================== -->
+  <div id="modal-add-goal" onclick="if(event.target === this) closeModal('modal-add-goal')" class="modal-backdrop fixed inset-0 z-50 bg-[#111111]/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-box editorial-card w-full max-w-md p-7 bg-[#FAF7F0] shadow-[8px_8px_0px_#111111]">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b-2 border-[#111111]">
+        <h3 class="font-worn-heading text-lg uppercase text-[#111111]">New Financial Goal</h3>
+        <button type="button" onclick="closeModal('modal-add-goal')" class="w-9 h-9 rounded-full border-2 border-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-[#F5F1E8] transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="createFinancialGoal(event)" class="space-y-4">
+        <div>
+          <label class="block font-mono text-xs font-bold uppercase mb-2">Goal Name</label>
+          <input type="text" id="goal-name-input" required placeholder="e.g. Open YATT, Buy License" class="custom-field" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-xs font-bold uppercase mb-2">Needed Sum (UZS)</label>
+          <input type="number" id="goal-sum-input" min="1" step="any" required placeholder="3500000" class="custom-field" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('modal-add-goal')" class="px-5 py-2.5 rounded-full border-2 border-[#111111] font-worn-heading text-xs uppercase cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="btn-ink px-6 py-2.5 rounded-full font-worn-heading text-xs uppercase tracking-wider">
+            Create Goal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FIREBASE SDK + ADMIN PANEL APPLICATION LOGIC
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ========================================================================
+    // 1. CONFIGURATION (Replace with your Firebase Config & Cloudflare Worker URL)
+    // ========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const WORKER_URL = "https://pearl-ads-ai.YOUR_SUBDOMAIN.workers.dev";
+
+    // Initialize Firebase with automatic local fallback if placeholder keys are still present
+    let db = null;
+    let useLocalFallback = FIREBASE_CONFIG.apiKey === "YOUR_FIREBASE_API_KEY";
+
+    if (!useLocalFallback) {
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        db = getFirestore(app);
+      } catch (e) {
+        console.warn("Firebase init fallback:", e);
+        useLocalFallback = true;
+      }
+    }
+
+    // ========================================================================
+    // 2. APPLICATION STATE
+    // ========================================================================
+    const state = {
+      potentialClients: [],
+      workingClients: [],
+      platformBusinessesCount: 0,
+      platformPublishersCount: 0,
+      feedbacks: [],
+      goals: [],
+      transactions: [],
+      brainstorms: [],
+      selectedPotentialId: null,
+      selectedWorkingId: null,
+      selectedFeedbackTag: "Bug",
+      txType: "profit"
+    };
+
+    // LocalStorage Fallback Sync Helper
+    function loadLocalState() {
+      const saved = localStorage.getItem("pearl_ads_admin_v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        Object.assign(state, parsed);
+      }
+      renderAll();
+    }
+
+    function saveLocalState() {
+      localStorage.setItem("pearl_ads_admin_v1", JSON.stringify({
+        potentialClients: state.potentialClients,
+        workingClients: state.workingClients,
+        platformBusinessesCount: state.platformBusinessesCount,
+        platformPublishersCount: state.platformPublishersCount,
+        feedbacks: state.feedbacks,
+        goals: state.goals,
+        transactions: state.transactions,
+        brainstorms: state.brainstorms
+      }));
+      renderAll();
+    }
+
+    // ========================================================================
+    // 3. REALTIME FIRESTORE LISTENERS
+    // ========================================================================
+    function initDataSync() {
+      if (useLocalFallback) {
+        document.getElementById("db-status-text").textContent = "LOCAL MODE";
+        loadLocalState();
+        return;
+      }
+
+      document.getElementById("db-status-text").textContent = "FIREBASE LIVE";
+
+      // Potential Clients
+      onSnapshot(query(collection(db, "admin_potential_clients"), orderBy("createdAt", "desc")), (snap) => {
+        state.potentialClients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPotentialClients();
+        updateStatistics();
+        if (state.selectedPotentialId) renderPotentialDetailModal();
+      });
+
+      // Working Clients
+      onSnapshot(query(collection(db, "admin_working_clients"), orderBy("createdAt", "desc")), (snap) => {
+        state.workingClients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderWorkingClients();
+        updateStatistics();
+        if (state.selectedWorkingId) renderWorkingDetailModal();
+      });
+
+      // Platform Registered Businesses ('businesses' or 'users' collection)
+      onSnapshot(collection(db, "businesses"), (snap) => {
+        state.platformBusinessesCount = snap.size;
+        updateStatistics();
+      });
+
+      // Platform Registered Publishers ('publishers' collection)
+      onSnapshot(collection(db, "publishers"), (snap) => {
+        state.platformPublishersCount = snap.size;
+        updateStatistics();
+      });
+
+      // Feedbacks
+      onSnapshot(query(collection(db, "admin_feedbacks"), orderBy("createdAt", "desc")), (snap) => {
+        state.feedbacks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderFeedbacks();
+      });
+
+      // Financial Goals
+      onSnapshot(query(collection(db, "admin_goals"), orderBy("createdAt", "desc")), (snap) => {
+        state.goals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderFinances();
+      });
+
+      // Financial Transactions
+      onSnapshot(query(collection(db, "admin_transactions"), orderBy("createdAt", "desc")), (snap) => {
+        state.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderFinances();
+      });
+
+      // Brainstorming
+      onSnapshot(query(collection(db, "admin_brainstorms"), orderBy("createdAt", "desc")), (snap) => {
+        state.brainstorms = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderBrainstorms();
+      });
+    }
+
+    // ========================================================================
+    // 4. CLOUDFLARE WORKER AI HELPER
+    // ========================================================================
+    async function callAiWorker(payload) {
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.result) return data.result;
+        return null;
+      } catch (err) {
+        console.warn("AI Worker unreachable, using fallback text:", err);
+        return null;
+      }
+    }
+
+    // ========================================================================
+    // 5. NAVIGATION & MODAL CONTROLS
+    // ========================================================================
+    window.switchSection = function (sectionName) {
+      document.querySelectorAll(".nav-item").forEach(btn => btn.classList.remove("active"));
+      document.getElementById(`nav-${sectionName}`).classList.add("active");
+
+      document.querySelectorAll(".admin-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(`section-${sectionName}`).classList.add("active");
+
+      // Close workspace modals when switching sections
+      closeModal("modal-add-potential");
+      closeModal("modal-view-potential");
+      closeModal("modal-view-working");
+      lucide.createIcons();
+    };
+
+    window.openModal = function (id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+      lucide.createIcons();
+    };
+
+    window.closeModal = function (id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    };
+
+    // ========================================================================
+    // 6. STATISTICS & AI NICHE SUMMARY
+    // ========================================================================
+    function updateStatistics() {
+      const workingCount = state.workingClients.length;
+      const potentialCount = state.potentialClients.length;
+      const bizCount = state.platformBusinessesCount;
+      const pubCount = state.platformPublishersCount;
+
+      document.getElementById("stat-working-count").textContent = workingCount;
+      document.getElementById("stat-potential-count").textContent = potentialCount;
+      document.getElementById("stat-platform-businesses").textContent = bizCount;
+      document.getElementById("stat-platform-publishers").textContent = pubCount;
+
+      document.getElementById("bar-label-working").textContent = workingCount;
+      document.getElementById("bar-label-potential").textContent = potentialCount;
+      document.getElementById("bar-label-businesses").textContent = bizCount;
+      document.getElementById("bar-label-publishers").textContent = pubCount;
+
+      const maxVal = Math.max(workingCount, potentialCount, bizCount, pubCount, 1);
+      document.getElementById("bar-fill-working").style.width = `${Math.max(8, (workingCount / maxVal) * 100)}%`;
+      document.getElementById("bar-fill-potential").style.width = `${Math.max(8, (potentialCount / maxVal) * 100)}%`;
+      document.getElementById("bar-fill-businesses").style.width = `${Math.max(8, (bizCount / maxVal) * 100)}%`;
+      document.getElementById("bar-fill-publishers").style.width = `${Math.max(8, (pubCount / maxVal) * 100)}%`;
+
+      // Donut ratio
+      const totalClients = workingCount + potentialCount;
+      const workingPct = totalClients > 0 ? Math.round((workingCount / totalClients) * 100) : 0;
+      const potentialPct = totalClients > 0 ? 100 - workingPct : 0;
+      const circumference = 238.76;
+      const offset = circumference - (workingPct / 100) * circumference;
+
+      document.getElementById("donut-working-arc").style.strokeDashoffset = offset;
+      document.getElementById("donut-working-pct").textContent = `Working: ${workingPct}%`;
+      document.getElementById("donut-potential-pct").textContent = `Potential: ${potentialPct}%`;
+    }
+
+    window.generateAiNicheSummary = async function () {
+      const btn = document.getElementById("btn-refresh-niches");
+      const output = document.getElementById("ai-niche-summary-text");
+      const allClients = [...state.workingClients, ...state.potentialClients].map(c => ({
+        name: c.name,
+        description: c.description
+      }));
+
+      if (allClients.length === 0) {
+        output.textContent = "Add potential or working clients first to analyze their niches.";
+        return;
+      }
+
+      btn.disabled = true;
+      output.textContent = "Analyzing client niches...";
+
+      const aiResponse = await callAiWorker({
+        action: "niches",
+        clientsData: allClients
+      });
+
+      output.textContent = aiResponse || `Active focus across ${allClients.length} local businesses including retail, hospitality, and digital services in Central Asia.`;
+      btn.disabled = false;
+    };
+
+    // ========================================================================
+    // 7. POTENTIAL CLIENTS (3 PER ROW, 1ST CARD = PLUS ICON, AI PARAPHRASE, INLINE EDIT)
+    // ========================================================================
+    window.renderPotentialClients = function () {
+      const grid = document.getElementById("potential-grid");
+      const q = (document.getElementById("search-potential").value || "").toLowerCase().trim();
+
+      const filtered = state.potentialClients.filter(c =>
+        (c.name || "").toLowerCase().includes(q) ||
+        (c.description || "").toLowerCase().includes(q)
+      );
+
+      // 1st item in 1st row is ALWAYS the Big Plus Card
+      let html = `
+        <button
+          type="button"
+          onclick="openModal('modal-add-potential')"
+          class="editorial-card editorial-card-hover min-h-[220px] p-6 bg-[#EBE4D5] flex flex-col items-center justify-center gap-3 cursor-pointer group"
+        >
+          <div class="w-16 h-16 rounded-full border-2 border-[#111111] bg-[#111111] text-[#F5F1E8] group-hover:bg-[#F5F1E8] group-hover:text-[#111111] flex items-center justify-center transition-colors">
+            <i data-lucide="plus" class="w-8 h-8"></i>
+          </div>
+          <span class="font-worn-heading text-xs uppercase tracking-wider text-[#111111]">Add Potential Client</span>
+        </button>
+      `;
+
+      filtered.forEach(client => {
+        html += `
+          <div
+            onclick="openPotentialDetail('${client.id}')"
+            class="editorial-card editorial-card-hover min-h-[220px] p-6 bg-[#FAF7F0] flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <h3 class="font-worn-heading text-lg text-[#111111] line-clamp-1">${escapeHtml(client.name)}</h3>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-[#111111] bg-[#F5F1E8] shrink-0">LEAD</span>
+              </div>
+              <p class="text-sm text-[#3A3732] line-clamp-3 leading-relaxed">${escapeHtml(client.description)}</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-[#111111]/20 flex items-center justify-between font-mono text-xs text-[#4A4741]">
+              <span class="truncate max-w-[180px]">${escapeHtml(client.socialLink)}</span>
+              <span class="font-bold text-[#111111]">OPEN</span>
+            </div>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html;
+      lucide.createIcons();
+    };
+
+    window.createPotentialClient = async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("btn-save-potential");
+      const name = document.getElementById("new-pot-name").value.trim();
+      const socialLink = document.getElementById("new-pot-link").value.trim();
+      const contact = document.getElementById("new-pot-contact").value.trim();
+      const rawDesc = document.getElementById("new-pot-desc").value.trim();
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>Paraphrasing...</span>`;
+
+      // AI paraphrases description to make it clearer
+      const aiParaphrased = await callAiWorker({
+        action: "paraphrase",
+        text: rawDesc
+      });
+
+      const finalDescription = aiParaphrased || rawDesc;
+
+      const payload = {
+        name,
+        socialLink,
+        contact: contact || "Not specified",
+        description: finalDescription,
+        createdAt: Date.now()
+      };
+
+      if (useLocalFallback) {
+        payload.id = "pot_" + Date.now();
+        state.potentialClients.unshift(payload);
+        saveLocalState();
+      } else {
+        await addDoc(collection(db, "admin_potential_clients"), {
+          ...payload,
+          createdAt: serverTimestamp()
+        });
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `<span>Save & Paraphrase</span>`;
+      e.target.reset();
+      closeModal("modal-add-potential");
+    };
+
+    window.openPotentialDetail = function (id) {
+      state.selectedPotentialId = id;
+      renderPotentialDetailModal();
+      openModal("modal-view-potential");
+    };
+
+    function renderPotentialDetailModal() {
+      const client = state.potentialClients.find(c => c.id === state.selectedPotentialId);
+      if (!client) return;
+
+      const container = document.getElementById("potential-detail-fields");
+      const fields = [
+        { key: "name", label: "Business Name", value: client.name, multiline: false },
+        { key: "socialLink", label: "Instagram / Telegram", value: client.socialLink, multiline: false },
+        { key: "contact", label: "Contact", value: client.contact || "", multiline: false },
+        { key: "description", label: "AI Clarified Description", value: client.description, multiline: true }
+      ];
+
+      container.innerHTML = fields.map(f => `
+        <div class="p-4 rounded-2xl border-2 border-[#111111] bg-[#F5F1E8]">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-[11px] font-bold uppercase text-[#4A4741]">${f.label}</span>
+            <button
+              type="button"
+              onclick="enableInlineEdit('potential', '${client.id}', '${f.key}', ${f.multiline})"
+              class="w-8 h-8 rounded-full border border-[#111111] bg-[#FAF7F0] hover:bg-[#111111] hover:text-[#F5F1E8] flex items-center justify-center transition-colors cursor-pointer"
+              title="Edit ${f.label}"
+            >
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="inline-box-potential-${f.key}" class="text-base font-medium text-[#111111] whitespace-pre-wrap">${escapeHtml(f.value)}</div>
+        </div>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    window.enableInlineEdit = function (type, clientId, fieldKey, multiline) {
+      const collectionList = type === "potential" ? state.potentialClients : state.workingClients;
+      const client = collectionList.find(c => c.id === clientId);
+      if (!client) return;
+
+      const box = document.getElementById(`inline-box-${type}-${fieldKey}`);
+      const currentVal = client[fieldKey] || "";
+
+      box.innerHTML = `
+        <div class="mt-2 space-y-2.5">
+          ${multiline
+            ? `<textarea id="edit-input-${fieldKey}" rows="3" class="custom-field bg-[#FAF7F0]">${escapeHtml(currentVal)}</textarea>`
+            : `<input type="text" id="edit-input-${fieldKey}" value="${escapeHtml(currentVal)}" class="custom-field bg-[#FAF7F0]" />`
+          }
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="${type === 'potential' ? 'renderPotentialDetailModal()' : 'renderWorkingDetailModal()'}" class="px-4 py-1.5 rounded-full border border-[#111111] font-mono text-xs uppercase cursor-pointer">Cancel</button>
+            <button type="button" onclick="saveInlineEdit('${type}', '${clientId}', '${fieldKey}')" class="btn-ink px-5 py-1.5 rounded-full font-mono text-xs uppercase">Save</button>
+          </div>
+        </div>
+      `;
+    };
+
+    window.saveInlineEdit = async function (type, clientId, fieldKey) {
+      const newVal = document.getElementById(`edit-input-${fieldKey}`).value.trim();
+      if (!newVal) return;
+
+      if (useLocalFallback) {
+        const list = type === "potential" ? state.potentialClients : state.workingClients;
+        const item = list.find(c => c.id === clientId);
+        if (item) item[fieldKey] = newVal;
+        saveLocalState();
+        type === "potential" ? renderPotentialDetailModal() : renderWorkingDetailModal();
+      } else {
+        const colName = type === "potential" ? "admin_potential_clients" : "admin_working_clients";
+        await updateDoc(doc(db, colName, clientId), { [fieldKey]: newVal });
+      }
+    };
+
+    window.promoteToWorkingClient = async function () {
+      const client = state.potentialClients.find(c => c.id === state.selectedPotentialId);
+      if (!client) return;
+
+      const workingPayload = {
+        name: client.name,
+        socialLink: client.socialLink,
+        contact: client.contact || "",
+        description: client.description,
+        tasks: [],
+        createdAt: Date.now()
+      };
+
+      if (useLocalFallback) {
+        workingPayload.id = "wrk_" + Date.now();
+        state.workingClients.unshift(workingPayload);
+        state.potentialClients = state.potentialClients.filter(c => c.id !== client.id);
+        saveLocalState();
+      } else {
+        await addDoc(collection(db, "admin_working_clients"), {
+          ...workingPayload,
+          createdAt: serverTimestamp()
+        });
+        await deleteDoc(doc(db, "admin_potential_clients", client.id));
+      }
+
+      closeModal("modal-view-potential");
+      switchSection("working");
+    };
+
+    window.deleteCurrentPotentialClient = async function () {
+      const id = state.selectedPotentialId;
+      if (!id) return;
+
+      if (useLocalFallback) {
+        state.potentialClients = state.potentialClients.filter(c => c.id !== id);
+        saveLocalState();
+      } else {
+        await deleteDoc(doc(db, "admin_potential_clients", id));
+      }
+      closeModal("modal-view-potential");
+    };
+
+    // ========================================================================
+    // 8. WORKING CLIENTS (3 PER ROW, FULL-WORKSPACE SPLIT MODAL WITH TASKS)
+    // ========================================================================
+    window.renderWorkingClients = function () {
+      const grid = document.getElementById("working-grid");
+      const q = (document.getElementById("search-working").value || "").toLowerCase().trim();
+
+      const filtered = state.workingClients.filter(c =>
+        (c.name || "").toLowerCase().includes(q) ||
+        (c.description || "").toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full editorial-card p-10 text-center bg-[#FAF7F0]">
+            <p class="font-worn-heading text-base uppercase text-[#4A4741]">No working clients found</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(client => {
+        const taskCount = (client.tasks || []).length;
+        const openTasks = (client.tasks || []).filter(t => !t.done).length;
+        return `
+          <div
+            onclick="openWorkingDetail('${client.id}')"
+            class="editorial-card editorial-card-hover min-h-[220px] p-6 bg-[#FAF7F0] flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <h3 class="font-worn-heading text-lg text-[#111111] line-clamp-1">${escapeHtml(client.name)}</h3>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#111111] text-[#F5F1E8] shrink-0">ACTIVE</span>
+              </div>
+              <p class="text-sm text-[#3A3732] line-clamp-3 leading-relaxed">${escapeHtml(client.description)}</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-[#111111]/20 flex items-center justify-between font-mono text-xs text-[#4A4741]">
+              <span>${openTasks} open / ${taskCount} tasks</span>
+              <span class="font-bold text-[#111111]">MANAGE</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.openWorkingDetail = function (id) {
+      state.selectedWorkingId = id;
+      renderWorkingDetailModal();
+      openModal("modal-view-working");
+    };
+
+    function renderWorkingDetailModal() {
+      const client = state.workingClients.find(c => c.id === state.selectedWorkingId);
+      if (!client) return;
+
+      document.getElementById("working-modal-title").textContent = client.name;
+
+      const fields = [
+        { key: "name", label: "Business Name", value: client.name, multiline: false },
+        { key: "socialLink", label: "Instagram / Telegram", value: client.socialLink, multiline: false },
+        { key: "contact", label: "Contact", value: client.contact || "", multiline: false },
+        { key: "description", label: "Description", value: client.description, multiline: true }
+      ];
+
+      document.getElementById("working-detail-fields").innerHTML = fields.map(f => `
+        <div class="p-4 rounded-2xl border-2 border-[#111111] bg-[#F5F1E8]">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-[11px] font-bold uppercase text-[#4A4741]">${f.label}</span>
+            <button
+              type="button"
+              onclick="enableInlineEdit('working', '${client.id}', '${f.key}', ${f.multiline})"
+              class="w-7 h-7 rounded-full border border-[#111111] bg-[#FAF7F0] hover:bg-[#111111] hover:text-[#F5F1E8] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="inline-box-working-${f.key}" class="text-sm font-medium text-[#111111] whitespace-pre-wrap">${escapeHtml(f.value)}</div>
+        </div>
+      `).join("");
+
+      // Right Side Tasks & Notes
+      const tasks = client.tasks || [];
+      const tasksListEl = document.getElementById("working-tasks-list");
+
+      if (tasks.length === 0) {
+        tasksListEl.innerHTML = `<p class="font-mono text-xs text-[#78736A] text-center py-8">No tasks or notes yet.</p>`;
+      } else {
+        tasksListEl.innerHTML = tasks.map((task, index) => `
+          <div class="p-3.5 rounded-2xl border-2 border-[#111111] bg-[#F5F1E8] flex items-center justify-between gap-3">
+            <label class="flex items-center gap-3 cursor-pointer flex-1">
+              <input
+                type="checkbox"
+                ${task.done ? "checked" : ""}
+                onchange="toggleWorkingTask(${index})"
+                class="custom-check"
+              />
+              <span class="text-sm font-medium ${task.done ? "line-through text-[#78736A]" : "text-[#111111]"}">
+                ${escapeHtml(task.text)}
+              </span>
+            </label>
+            <button type="button" onclick="deleteWorkingTask(${index})" class="text-[#4A4741] hover:text-[#111111] cursor-pointer">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `).join("");
+      }
+
+      lucide.createIcons();
+    }
+
+    window.addWorkingTask = async function (e) {
+      e.preventDefault();
+      const input = document.getElementById("new-working-task-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const client = state.workingClients.find(c => c.id === state.selectedWorkingId);
+      if (!client) return;
+
+      const updatedTasks = [{ text, done: false, createdAt: Date.now() }, ...(client.tasks || [])];
+
+      if (useLocalFallback) {
+        client.tasks = updatedTasks;
+        saveLocalState();
+        renderWorkingDetailModal();
+      } else {
+        await updateDoc(doc(db, "admin_working_clients", client.id), { tasks: updatedTasks });
+      }
+
+      input.value = "";
+    };
+
+    window.toggleWorkingTask = async function (idx) {
+      const client = state.workingClients.find(c => c.id === state.selectedWorkingId);
+      if (!client) return;
+
+      const updatedTasks = [...(client.tasks || [])];
+      updatedTasks[idx].done = !updatedTasks[idx].done;
+
+      if (useLocalFallback) {
+        client.tasks = updatedTasks;
+        saveLocalState();
+        renderWorkingDetailModal();
+      } else {
+        await updateDoc(doc(db, "admin_working_clients", client.id), { tasks: updatedTasks });
+      }
+    };
+
+    window.deleteWorkingTask = async function (idx) {
+      const client = state.workingClients.find(c => c.id === state.selectedWorkingId);
+      if (!client) return;
+
+      const updatedTasks = (client.tasks || []).filter((_, i) => i !== idx);
+
+      if (useLocalFallback) {
+        client.tasks = updatedTasks;
+        saveLocalState();
+        renderWorkingDetailModal();
+      } else {
+        await updateDoc(doc(db, "admin_working_clients", client.id), { tasks: updatedTasks });
+      }
+    };
+
+    window.deleteCurrentWorkingClient = async function () {
+      const id = state.selectedWorkingId;
+      if (!id) return;
+
+      if (useLocalFallback) {
+        state.workingClients = state.workingClients.filter(c => c.id !== id);
+        saveLocalState();
+      } else {
+        await deleteDoc(doc(db, "admin_working_clients", id));
+      }
+      closeModal("modal-view-working");
+    };
+
+    // ========================================================================
+    // 9. FEEDBACKS SECTION
+    // ========================================================================
+    window.selectFeedbackTag = function (tag) {
+      state.selectedFeedbackTag = tag;
+      document.querySelectorAll(".fb-tag-btn").forEach(btn => {
+        if (btn.dataset.tag === tag) {
+          btn.className = "fb-tag-btn px-4 py-1.5 rounded-full border-2 border-[#111111] bg-[#111111] text-[#F5F1E8] font-mono text-xs font-bold uppercase cursor-pointer";
+        } else {
+          btn.className = "fb-tag-btn px-4 py-1.5 rounded-full border-2 border-[#111111] bg-[#F5F1E8] text-[#111111] font-mono text-xs font-bold uppercase cursor-pointer";
+        }
+      });
+    };
+
+    window.submitFeedback = async function (e) {
+      e.preventDefault();
+      const input = document.getElementById("feedback-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const item = {
+        tag: state.selectedFeedbackTag,
+        text,
+        resolved: false,
+        createdAt: Date.now()
+      };
+
+      if (useLocalFallback) {
+        item.id = "fb_" + Date.now();
+        state.feedbacks.unshift(item);
+        saveLocalState();
+      } else {
+        await addDoc(collection(db, "admin_feedbacks"), {
+          ...item,
+          createdAt: serverTimestamp()
+        });
+      }
+
+      input.value = "";
+    };
+
+    window.toggleFeedbackResolved = async function (id) {
+      const fb = state.feedbacks.find(f => f.id === id);
+      if (!fb) return;
+
+      if (useLocalFallback) {
+        fb.resolved = !fb.resolved;
+        saveLocalState();
+      } else {
+        await updateDoc(doc(db, "admin_feedbacks", id), { resolved: !fb.resolved });
+      }
+    };
+
+    window.deleteFeedback = async function (id) {
+      if (useLocalFallback) {
+        state.feedbacks = state.feedbacks.filter(f => f.id !== id);
+        saveLocalState();
+      } else {
+        await deleteDoc(doc(db, "admin_feedbacks", id));
+      }
+    };
+
+    function renderFeedbacks() {
+      const list = document.getElementById("feedbacks-list");
+      if (state.feedbacks.length === 0) {
+        list.innerHTML = `<div class="editorial-card p-8 text-center bg-[#FAF7F0]"><p class="font-mono text-xs text-[#4A4741]">No feedbacks posted yet.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = state.feedbacks.map(fb => `
+        <div class="editorial-card p-5 bg-[#FAF7F0] flex items-start justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <input type="checkbox" ${fb.resolved ? "checked" : ""} onchange="toggleFeedbackResolved('${fb.id}')" class="custom-check mt-1" />
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border border-[#111111] ${fb.resolved ? 'bg-[#EBE4D5] text-[#4A4741]' : 'bg-[#111111] text-[#F5F1E8]'}">
+                ${escapeHtml(fb.tag)}
+              </span>
+              <p class="text-sm sm:text-base font-medium mt-2 ${fb.resolved ? 'line-through text-[#78736A]' : 'text-[#111111]'}">
+                ${escapeHtml(fb.text)}
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="deleteFeedback('${fb.id}')" class="text-[#4A4741] hover:text-[#111111] cursor-pointer">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    // ========================================================================
+    // 10. FINANCES (TAB 1: GOALS + MODAL | TAB 2: TX INPUT & HISTORY | TAB 3: TOTALS)
+    // ========================================================================
+    window.switchFinanceTab = function (tab) {
+      ["goals", "history", "overview"].forEach(t => {
+        const btn = document.getElementById(`fin-tab-btn-${t}`);
+        const panel = document.getElementById(`fin-panel-${t}`);
+
+        if (t === tab) {
+          btn.className = "py-2.5 px-5 sm:px-7 rounded-full font-worn-heading text-xs uppercase tracking-wider transition-all bg-[#111111] text-[#F5F1E8]";
+          panel.classList.remove("hidden");
+        } else {
+          btn.className = "py-2.5 px-5 sm:px-7 rounded-full font-worn-heading text-xs uppercase tracking-wider transition-all text-[#111111] hover:bg-[#EBE4D5]";
+          panel.classList.add("hidden");
+        }
+      });
+    };
+
+    window.openGoalModal = function () {
+      openModal("modal-add-goal");
+    };
+
+    window.createFinancialGoal = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("goal-name-input").value.trim();
+      const targetSum = Number(document.getElementById("goal-sum-input").value);
+      if (!name || targetSum <= 0) return;
+
+      const goal = {
+        name,
+        targetSum,
+        createdAt: Date.now()
+      };
+
+      if (useLocalFallback) {
+        goal.id = "goal_" + Date.now();
+        state.goals.unshift(goal);
+        saveLocalState();
+      } else {
+        await addDoc(collection(db, "admin_goals"), {
+          ...goal,
+          createdAt: serverTimestamp()
+        });
+      }
+
+      e.target.reset();
+      closeModal("modal-add-goal");
+      switchFinanceTab("goals");
+    };
+
+    window.deleteGoal = async function (id) {
+      if (useLocalFallback) {
+        state.goals = state.goals.filter(g => g.id !== id);
+        saveLocalState();
+      } else {
+        await deleteDoc(doc(db, "admin_goals", id));
+      }
+    };
+
+    window.setTxType = function (type) {
+      state.txType = type;
+      const btnProfit = document.getElementById("tx-type-profit");
+      const btnExpense = document.getElementById("tx-type-expense");
+
+      if (type === "profit") {
+        btnProfit.className = "py-2.5 rounded-xl font-worn-heading text-xs uppercase bg-[#111111] text-[#F5F1E8] transition-all cursor-pointer";
+        btnExpense.className = "py-2.5 rounded-xl font-worn-heading text-xs uppercase text-[#111111] transition-all cursor-pointer";
+      } else {
+        btnExpense.className = "py-2.5 rounded-xl font-worn-heading text-xs uppercase bg-[#111111] text-[#F5F1E8] transition-all cursor-pointer";
+        btnProfit.className = "py-2.5 rounded-xl font-worn-heading text-xs uppercase text-[#111111] transition-all cursor-pointer";
+      }
+    };
+
+    window.addTransaction = async function (e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById("tx-amount").value);
+      const comment = document.getElementById("tx-comment").value.trim();
+      if (amount <= 0 || !comment) return;
+
+      const tx = {
+        type: state.txType,
+        amount,
+        comment,
+        createdAt: Date.now()
+      };
+
+      if (useLocalFallback) {
+        tx.id = "tx_" + Date.now();
+        state.transactions.unshift(tx);
+        saveLocalState();
+      } else {
+        await addDoc(collection(db, "admin_transactions"), {
+          ...tx,
+          createdAt: serverTimestamp()
+        });
+      }
+
+      document.getElementById("tx-amount").value = "";
+      document.getElementById("tx-comment").value = "";
+    };
+
+    function renderFinances() {
+      // Calculate totals strictly from transaction history
+      let totalProfit = 0;
+      let totalExpense = 0;
+
+      state.transactions.forEach(tx => {
+        if (tx.type === "profit") totalProfit += Number(tx.amount || 0);
+        if (tx.type === "expense") totalExpense += Number(tx.amount || 0);
+      });
+
+      const currentBalance = totalProfit - totalExpense;
+
+      // Update Tab 3 Big Numbers
+      document.getElementById("fin-current-balance").textContent = `${currentBalance.toLocaleString("en-US")} UZS`;
+      document.getElementById("fin-total-profit").textContent = `${totalProfit.toLocaleString("en-US")} UZS`;
+      document.getElementById("fin-total-expense").textContent = `${totalExpense.toLocaleString("en-US")} UZS`;
+
+      // Update Tab 1 Goals Cards (with live funding progress against currentBalance)
+      const goalsGrid = document.getElementById("goals-grid");
+      if (state.goals.length === 0) {
+        goalsGrid.innerHTML = `<div class="col-span-full editorial-card p-10 text-center bg-[#FAF7F0]"><p class="font-mono text-xs text-[#4A4741]">Click the plus button above to add a financial goal.</p></div>`;
+      } else {
+        goalsGrid.innerHTML = state.goals.map(g => {
+          const pct = Math.min(100, Math.max(0, Math.round((currentBalance / g.targetSum) * 100)));
+          return `
+            <div class="editorial-card p-6 bg-[#FAF7F0] flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <h3 class="font-worn-heading text-lg text-[#111111]">${escapeHtml(g.name)}</h3>
+                  <button type="button" onclick="deleteGoal('${g.id}')" class="text-[#4A4741] hover:text-[#111111] cursor-pointer">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="font-worn-display text-2xl text-[#111111] mb-4">
+                  ${Number(g.targetSum).toLocaleString("en-US")} <span class="font-mono text-xs">UZS</span>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-mono text-xs mb-1.5">
+                  <span>FUNDED</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="w-full h-4 rounded-full border-2 border-[#111111] bg-[#F5F1E8] overflow-hidden p-0.5">
+                  <div class="h-full bg-[#111111] rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Update Tab 2 Transactions History
+      const txList = document.getElementById("transactions-list");
+      if (state.transactions.length === 0) {
+        txList.innerHTML = `<div class="editorial-card p-8 text-center bg-[#FAF7F0]"><p class="font-mono text-xs text-[#4A4741]">No transactions recorded yet.</p></div>`;
+      } else {
+        txList.innerHTML = state.transactions.map(tx => {
+          const isProfit = tx.type === "profit";
+          return `
+            <div class="editorial-card p-5 bg-[#FAF7F0] flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full ${isProfit ? 'bg-[#111111] text-[#F5F1E8]' : 'border-2 border-[#111111] bg-[#EBE4D5] text-[#111111]'}">
+                  ${isProfit ? 'PROFIT' : 'EXPENSE'}
+                </span>
+                <span class="font-medium text-sm sm:text-base text-[#111111]">${escapeHtml(tx.comment)}</span>
+              </div>
+              <div class="font-worn-heading text-base sm:text-lg text-[#111111]">
+                ${isProfit ? '+' : '-'}${Number(tx.amount).toLocaleString("en-US")} UZS
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      lucide.createIcons();
+    }
+
+    // ========================================================================
+    // 11. BRAINSTORMING SECTION
+    // ========================================================================
+    window.addBrainstormIdea = async function (e) {
+      e.preventDefault();
+      const titleInput = document.getElementById("brain-title");
+      const noteInput = document.getElementById("brain-note");
+
+      const item = {
+        title: titleInput.value.trim(),
+        note: noteInput.value.trim(),
+        createdAt: Date.now()
+      };
+
+      if (useLocalFallback) {
+        item.id = "br_" + Date.now();
+        state.brainstorms.unshift(item);
+        saveLocalState();
+      } else {
+        await addDoc(collection(db, "admin_brainstorms"), {
+          ...item,
+          createdAt: serverTimestamp()
+        });
+      }
+
+      titleInput.value = "";
+      noteInput.value = "";
+    };
+
+    window.generateAiBrainstorm = async function () {
+      const btn = document.getElementById("btn-ai-brainstorm");
+      const topic = document.getElementById("brain-title").value.trim() || "Central Asia UGC and CPA ad network growth";
+      btn.disabled = true;
+
+      const result = await callAiWorker({
+        action: "brainstorm",
+        text: topic
+      });
+
+      const item = {
+        title: `AI Concept: ${topic}`,
+        note: result || "Partner with top 20 Tashkent Telegram channels for fixed-CPA creator bundles.",
+        createdAt: Date.now()
+      };
+
+      if (useLocalFallback) {
+        item.id = "br_" + Date.now();
+        state.brainstorms.unshift(item);
+        saveLocalState();
+      } else {
+        await addDoc(collection(db, "admin_brainstorms"), {
+          ...item,
+          createdAt: serverTimestamp()
+        });
+      }
+
+      btn.disabled = false;
+    };
+
+    window.deleteBrainstorm = async function (id) {
+      if (useLocalFallback) {
+        state.brainstorms = state.brainstorms.filter(b => b.id !== id);
+        saveLocalState();
+      } else {
+        await deleteDoc(doc(db, "admin_brainstorms", id));
+      }
+    };
+
+    function renderBrainstorms() {
+      const grid = document.getElementById("brainstorm-grid");
+      if (state.brainstorms.length === 0) {
+        grid.innerHTML = `<div class="col-span-full editorial-card p-8 text-center bg-[#FAF7F0]"><p class="font-mono text-xs text-[#4A4741]">No brainstorming notes yet.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = state.brainstorms.map(b => `
+        <div class="editorial-card p-6 bg-[#FAF7F0] flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-worn-heading text-base text-[#111111]">${escapeHtml(b.title)}</h3>
+              <button type="button" onclick="deleteBrainstorm('${b.id}')" class="text-[#4A4741] hover:text-[#111111] cursor-pointer">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-sm text-[#3A3732] whitespace-pre-wrap leading-relaxed">${escapeHtml(b.note)}</p>
+          </div>
+        </div>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    // ========================================================================
+    // 12. UTILITIES & BOOTSTRAP
+    // ========================================================================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      updateStatistics();
+      renderPotentialClients();
+      renderWorkingClients();
+      renderFeedbacks();
+      renderFinances();
+      renderBrainstorms();
+    }
+
+    lucide.createIcons();
+    initDataSync();
+  </script>
+</body>
+</html>
