@@ -424,7 +424,7 @@
   <div id="auth-gate" aria-modal="true" role="dialog">
     <form onsubmit="verifyAdminPassword(event)" class="w-full max-w-sm flex flex-col items-center text-center">
       <img
-        src="logo.webp"
+        src="/logo.webp"
         alt="Pearl ADS"
         class="h-12 w-12 object-contain grayscale contrast-125 mb-3"
         onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/F5F1E8?text=P';"
@@ -460,7 +460,7 @@
       <!-- 1st Item: Pearl ADS Logo & Logo Text -->
       <div class="flex items-center gap-3 px-2 py-3 mb-6 border-b-2 border-[#111111]">
         <img
-          src="logo.webp"
+          src="/logo.webp"
           alt="Pearl ADS"
           class="h-9 w-9 object-contain grayscale contrast-125"
           onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/F5F1E8?text=P';"
@@ -1170,19 +1170,19 @@
     // ========================================================================
     // 1. CONFIGURATION (Replace with your Firebase Config & Cloudflare Worker URL)
     // ========================================================================
-    const firebaseConfig = {
-      apiKey: "AIzaSyPearlAdsPlaceholderKey",
-      authDomain: "pearl-ads.firebaseapp.com",
-      projectId: "pearl-ads",
-      storageBucket: "pearl-ads.appspot.com",
-      messagingSenderId: "100000000000",
-      appId: "1:100000000000:web:pearlads2026"
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
     };
 
     const WORKER_URL = "https://admin.pearl-ads-uz.workers.dev/";
 
     let db = null;
-    let useLocalFallback = FIREBASE_CONFIG.apiKey === "AIzaSyPearlAdsPlaceholderKey";
+    let useLocalFallback = FIREBASE_CONFIG.apiKey === "YOUR_FIREBASE_API_KEY";
 
     if (!useLocalFallback) {
       try {
