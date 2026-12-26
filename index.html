@@ -446,6 +446,13 @@
       text-align: center;
     }
 
+    @media (min-width: 1024px) {
+      .ascii-stage pre {
+        font-size: clamp(7px, 0.95vw, 10.5px);
+        line-height: 0.92;
+      }
+    }
+
     @media (max-height: 680px) {
       .ascii-stage pre {
         font-size: clamp(6px, 1.45vh, 10px);
@@ -521,6 +528,27 @@
       border: none;
       border-radius: 0;
       box-shadow: none;
+    }
+
+    /* Rocket & bird artwork: smaller on mobile, slightly smaller on PC */
+    .showcase-art {
+      width: 100%;
+      max-width: 220px;
+      max-height: 210px;
+    }
+
+    @media (min-width: 640px) {
+      .showcase-art {
+        max-width: 290px;
+        max-height: 270px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .showcase-art {
+        max-width: 380px;
+        max-height: 360px;
+      }
     }
 
     input[type="range"].beige-slider {
@@ -633,11 +661,11 @@
     <section class="hero-viewport px-4 sm:px-6">
       <div class="flex-1 flex flex-col items-center justify-center w-full max-w-4xl mx-auto text-center my-auto py-2">
         
-        <div id="ascii-container" class="ascii-stage mb-4 sm:mb-6" title="Pearl ADS ASCII">
+        <div id="ascii-container" class="ascii-stage mb-3 sm:mb-4 lg:mb-3" title="Pearl ADS ASCII">
           <pre id="ascii-canvas" aria-label="Pearl ADS ASCII Illustration"></pre>
         </div>
 
-        <h1 class="font-worn-display text-4xl sm:text-6xl md:text-7xl uppercase text-[#111111] leading-[0.98] mb-3 sm:mb-4">
+        <h1 class="font-worn-display text-4xl sm:text-5xl md:text-5xl lg:text-6xl uppercase text-[#111111] leading-[0.98] mb-3 sm:mb-4">
           PEARL ADS
         </h1>
 
@@ -748,8 +776,8 @@
                 <img
                   src="/assets/rocket.webp"
                   alt="Pearl ADS AdTech platformasi"
-                  loading="lazy"
-                  class="bg-webp-art"
+                  decoding="async"
+                  class="bg-webp-art showcase-art"
                 />
               </div>
               <div class="order-2 lg:order-1">
@@ -765,8 +793,8 @@
                 <img
                   src="/assets/birds.webp"
                   alt="Maxsus veb-sayt, Telegram Mini App va Admin Panel"
-                  loading="lazy"
-                  class="bg-webp-art"
+                  decoding="async"
+                  class="bg-webp-art showcase-art"
                 />
               </div>
               <div class="order-2">
