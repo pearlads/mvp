@@ -11,7 +11,7 @@
   <meta name="author" content="Pearl ADS" />
   <meta name="geo.region" content="UZ" />
   <meta name="geo.placename" content="Tashkent" />
-  <meta name="theme-color" content="#F5F1E8" />
+  <meta name="theme-color" content="#FFFFFF" />
 
   <link rel="canonical" href="https://pearlads.space/pricing/" />
   <link rel="alternate" hreflang="uz" href="https://pearlads.space/pricing/" />
@@ -42,7 +42,7 @@
   <meta name="twitter:description" content="Telegram bot, Mini App, veb-sayt, hosting va bepul Ad Credits tarif rejalari." />
   <meta name="twitter:image" content="https://pearlads.space/og-preview.jpg" />
 
-  <!-- Structured Data (JSON-LD) for Pricing, Search & AI Engines -->
+  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -208,7 +208,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Exact Match with Main Landing Page (Uzbek, Russian & English Support) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Oswald:wght@600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -222,16 +222,26 @@
         extend: {
           colors: {
             beige: {
-              50: '#FAF8F3',
-              100: '#F5F1E8',
-              200: '#EBE4D5',
-              300: '#DDD3BE',
+              50: '#FFFFFF',
+              100: '#FFFFFF',
+              200: '#F4F4F5',
+              300: '#E4E4E7',
             },
             ink: {
               900: '#111111',
               800: '#1E1E1E',
               600: '#4A4741',
               400: '#7D786E',
+            },
+            volt: {
+              DEFAULT: '#D4FF00',
+              dim: '#B8DE00'
+            },
+            coral: {
+              DEFAULT: '#FF5E3A'
+            },
+            cyanpop: {
+              DEFAULT: '#00E5FF'
             }
           },
           fontFamily: {
@@ -246,17 +256,15 @@
   </script>
 
   <style>
-    /* ==========================================================================
-       PEARL ADS — GLOBAL DESIGN TOKENS & WORN-OUT EDITORIAL THEME
-       ========================================================================== */
     :root {
-      --bg-beige: #F5F1E8;
-      --bg-beige-elevated: #FAF7F0;
-      --bg-beige-dark: #E8E1D3;
+      --bg-white: #FFFFFF;
+      --bg-elevated: #FFFFFF;
+      --bg-soft: #F6F6F4;
       --ink-black: #111111;
       --ink-muted: #4A4741;
-      --ink-subtle: #78736A;
-      --border-ink: #111111;
+      --accent-volt: #D4FF00;
+      --accent-coral: #FF5E3A;
+      --accent-cyan: #00E5FF;
     }
 
     * {
@@ -275,43 +283,32 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-beige);
+      background-color: var(--bg-white);
       color: var(--ink-black);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       margin: 0;
       font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-beige);
+      background-color: var(--bg-white);
       color: var(--ink-black);
       overflow-x: hidden;
       position: relative;
+      -webkit-overflow-scrolling: touch;
     }
 
     ::selection {
-      background-color: var(--ink-black);
-      color: var(--bg-beige);
+      background-color: var(--accent-volt);
+      color: var(--ink-black);
     }
 
-    /* Subtle tactile paper noise overlay across the page */
-    .paper-grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 60;
-      opacity: 0.045;
-      background-image: radial-gradient(#111111 0.65px, transparent 0.65px), radial-gradient(#111111 0.5px, #F5F1E8 0.5px);
-      background-size: 26px 26px;
-      background-position: 0 0, 13px 13px;
-    }
-
-    /* Ranfgih-inspired bold worn-out stamp display typography */
     .font-worn-display {
       font-family: 'Unbounded', 'Oswald', sans-serif;
       font-weight: 900;
       letter-spacing: -0.03em;
-      filter: url(#worn-ink-filter);
-      text-shadow: 1px 1px 0px rgba(17, 17, 17, 0.14);
+      text-shadow: 1px 1px 0px rgba(17, 17, 17, 0.08);
     }
 
     .font-worn-heading {
@@ -320,28 +317,70 @@
       letter-spacing: -0.025em;
     }
 
+    /* Ambient Hero Blobs */
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-bg-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(56px);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateZ(0);
+      animation: fadeInScale 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Scroll Appear Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .delay-100 { transition-delay: 80ms; }
+    .delay-200 { transition-delay: 160ms; }
+
     /* ==========================================================================
-       SCROLL-TRIGGERED TOP HEADER ANIMATION
+       SCROLL-TRIGGERED TOP HEADER (Hardware-accelerated Progress Bar)
        ========================================================================== */
     .site-header {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 50;
       height: 76px;
       background-color: transparent;
       border-bottom: 1.5px solid transparent;
-      transition: background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                  backdrop-filter 0.38s ease;
+      transition: background-color 0.25s ease,
+                  border-color 0.25s ease;
     }
 
     .site-header.is-scrolled {
-      background-color: rgba(245, 241, 232, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid var(--ink-black);
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 2px solid var(--ink-black);
+    }
+
+    .scroll-progress-bar {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-volt) 0%, var(--accent-coral) 50%, var(--accent-cyan) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+      pointer-events: none;
     }
 
     .header-inner {
@@ -354,13 +393,8 @@
       align-items: center;
     }
 
-    @media (min-width: 640px) {
-      .header-inner {
-        padding: 0 2rem;
-      }
-    }
+    @media (min-width: 640px) { .header-inner { padding: 0 2rem; } }
 
-    /* Logo starts dead-center, smoothly glides to the left on scroll */
     .brand-mover {
       position: absolute;
       left: 50%;
@@ -370,8 +404,8 @@
       gap: 0.65rem;
       text-decoration: none;
       color: var(--ink-black);
-      transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
 
@@ -380,93 +414,61 @@
       transform: translateX(0);
     }
 
-    @media (min-width: 640px) {
-      .site-header.is-scrolled .brand-mover {
-        left: 2rem;
-      }
-    }
+    @media (min-width: 640px) { .site-header.is-scrolled .brand-mover { left: 2rem; } }
 
-    /* Right-side actions group (Legal Links + START button) hidden at top, animates in on scroll */
     .header-right-actions {
       margin-left: auto;
       display: inline-flex;
       align-items: center;
       gap: 0.85rem;
       opacity: 0;
-      transform: translateX(18px) scale(0.95);
+      transform: translate3d(14px, 0, 0) scale(0.96);
       pointer-events: none;
-      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.25s ease,
+                  transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (min-width: 768px) {
-      .header-right-actions {
-        gap: 1.35rem;
-      }
-    }
+    @media (min-width: 768px) { .header-right-actions { gap: 1.35rem; } }
 
     .site-header.is-scrolled .header-right-actions {
       opacity: 1;
-      transform: translateX(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
       pointer-events: auto;
     }
 
-    /* Clean Editorial Legal Links in Navbar */
     .header-legal-link {
       position: relative;
-      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--ink-muted);
+      font-weight: 700;
+      color: var(--ink-black);
       text-decoration: none;
       padding: 0.25rem 0;
-      transition: color 0.2s ease;
       white-space: nowrap;
     }
 
     .header-legal-link::after {
       content: '';
       position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 1.5px;
-      background-color: var(--ink-black);
+      left: 0; bottom: 0;
+      width: 100%; height: 2.5px;
+      background-color: var(--accent-coral);
       transform: scaleX(0);
       transform-origin: right;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.22s ease;
     }
 
-    .header-legal-link:hover {
-      color: var(--ink-black);
-    }
+    .header-legal-link:hover::after { transform: scaleX(1); transform-origin: left; }
 
-    .header-legal-link:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-
-    .header-start-btn {
-      transition: background-color 0.2s ease,
-                  color 0.2s ease,
-                  transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.2s ease;
-    }
-
-    /* Primary Black Button with Beige Font */
+    /* Buttons */
     .btn-ink {
       background-color: var(--ink-black);
-      color: var(--bg-beige);
+      color: var(--bg-white);
       border: 2px solid var(--ink-black);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.2s ease,
-                  color 0.2s ease,
-                  box-shadow 0.2s ease;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn-ink:hover {
-      background-color: var(--bg-beige);
+      background-color: var(--accent-volt);
       color: var(--ink-black);
       transform: translateY(-2px);
       box-shadow: 0 6px 0 var(--ink-black);
@@ -477,12 +479,26 @@
       box-shadow: 0 2px 0 var(--ink-black);
     }
 
-    /* Editorial Brutalist-Classic Card */
+    .btn-volt {
+      background-color: var(--accent-volt);
+      color: var(--ink-black);
+      border: 2px solid var(--ink-black);
+      box-shadow: 3px 3px 0 var(--ink-black);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-volt:hover {
+      background-color: #FFFFFF;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink-black);
+    }
+
+    /* Editorial Brutalist-Classic Cards */
     .editorial-card {
-      background-color: var(--bg-beige-elevated);
+      background-color: var(--bg-elevated);
       border: 2px solid var(--ink-black);
       border-radius: 1.25rem;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .editorial-card:hover {
@@ -490,22 +506,21 @@
       box-shadow: 6px 6px 0px var(--ink-black);
     }
 
-    /* FAQ Accordion */
+    /* FAQ Accordion Card */
     .faq-item {
-      background-color: var(--bg-beige-elevated);
+      background-color: var(--bg-elevated);
       border: 2px solid var(--ink-black);
-      border-radius: 1.1rem;
+      border-radius: 1.15rem;
       overflow: hidden;
-      transition: box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .faq-item:hover {
-      box-shadow: 4px 4px 0px var(--ink-black);
+      transform: translateY(-2px);
+      box-shadow: 5px 5px 0px var(--ink-black);
     }
 
-    /* ==========================================================================
-    MOBILE TARIFF COMPARISON CAROUSEL (Auto-scroll 5s + Swipe + Progress Bar)
-    ========================================================================== */
+    /* Mobile Tariff Carousel */
     .tariff-carousel-track {
       display: flex;
       overflow-x: auto;
@@ -533,73 +548,59 @@
   </style>
 </head>
 
-<body class="antialiased selection:bg-[#111111] selection:text-[#F5F1E8]">
-
-  <!-- SVG Distress / Worn-out Print Texture Filter -->
-  <svg width="0" height="0" class="hidden" aria-hidden="true">
-    <defs>
-      <filter id="worn-ink-filter" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.35" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- Subtle Paper Grain Overlay -->
-  <div class="paper-grain" aria-hidden="true"></div>
+<body class="antialiased bg-white">
 
   <!-- ========================================================================
-       1. TOP NAVBAR (Blends at top; border + left logo + right START on scroll)
+       1. VIBRANT TOP NAVBAR (Exact Match with Main Landing Page)
        ======================================================================== -->
   <header id="main-header" class="site-header">
     <div class="header-inner">
-      <!-- Logo Image & Brand Text (Centered initially, slides left on scroll) -->
       <a href="/index.html" class="brand-mover" aria-label="Pearl ADS Bosh sahifa">
-        <img
-          src="/logo.webp"
-          alt="Pearl ADS"
-          class="h-8 w-8 sm:h-9 sm:w-9 object-contain grayscale contrast-125"
-          onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/F5F1E8?text=P';"
-        />
-        <span class="font-worn-heading text-xl sm:text-2xl tracking-tight text-[#111111]">
-          Pearl ADS
-        </span>
+        <div class="relative flex items-center justify-center">
+          <span class="absolute -inset-1 rounded-full bg-[#D4FF00] border border-[#111111] -z-10"></span>
+          <img
+            src="/logo.webp"
+            alt="Pearl ADS"
+            class="h-7 w-7 sm:h-8 sm:w-8 object-contain"
+            onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/FFFFFF?text=P';"
+          />
+        </div>
+        <span class="font-worn-heading text-xl sm:text-2xl tracking-tight text-[#111111]">Pearl ADS</span>
       </a>
 
-      <!-- Right-side Legal Links + START button (Hidden at top, animates in on scroll) -->
       <div class="header-right-actions">
         <nav aria-label="Huquqiy havolalar" class="hidden sm:inline-flex items-center gap-4 md:gap-5">
-          <a href="/privacy/" class="header-legal-link">
-            Maxfiylik siyosati
-          </a>
-          <span class="w-1 h-1 rounded-full bg-[#111111]/35" aria-hidden="true"></span>
-          <a href="/terms/" class="header-legal-link">
-            Foydalanish shartlari
-          </a>
+          <a href="/about/" class="header-legal-link">Biz haqimizda</a>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FF5E3A]"></span>
+          <a href="/privacy/" class="header-legal-link">Maxfiylik siyosati</a>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#00E5FF]"></span>
+          <a href="/terms/" class="header-legal-link">Foydalanish shartlari</a>
         </nav>
 
-        <a
-          href="/authentication/"
-          class="header-start-btn btn-ink px-5 py-2 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2"
-        >
+        <a href="/authentication/" class="btn-volt px-5 py-2 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2">
           <span>BOSHLASH</span>
         </a>
       </div>
     </div>
+    <div id="scroll-progress" class="scroll-progress-bar"></div>
   </header>
 
-  <main class="pt-28 sm:pt-36 pb-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <main class="pt-28 sm:pt-36 pb-20 relative overflow-hidden">
+    <!-- Subtle Ambient Color Blobs -->
+    <div class="hidden sm:block hero-bg-blob bg-[#D4FF00]/25 w-[380px] h-[380px] top-16 -left-24" style="animation-delay: 0.1s;"></div>
+    <div class="hidden sm:block hero-bg-blob bg-[#00E5FF]/18 w-[340px] h-[340px] top-44 -right-24" style="animation-delay: 0.3s;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
       <!-- ====================================================================
-           2. HERO / PAGE HEADER (Product Development + Ad Network Synergy)
+           2. HERO / PAGE HEADER
            ==================================================================== -->
       <section class="mb-14 sm:mb-20">
         <!-- Back to Home Pill -->
-        <div class="mb-6">
+        <div class="mb-6 reveal-up scroll-observe">
           <a
             href="/index.html"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-[#111111] bg-[#FAF7F0] font-mono text-xs font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-[#F5F1E8] transition-colors"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-[#111111] bg-white font-mono text-xs font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-[#D4FF00] transition-colors shadow-[3px_3px_0_#111111]"
           >
             <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
             <span>Bosh sahifaga qaytish</span>
@@ -607,31 +608,40 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div class="lg:col-span-8">
-            <h1 class="font-worn-display text-3xl sm:text-5xl md:text-6xl uppercase text-[#111111] leading-[1.03] mb-5">
-              Biznesingizni quramiz va mijoz olib kelamiz
+          <div class="lg:col-span-8 reveal-up scroll-observe">
+            <h1 class="font-worn-display text-3xl sm:text-5xl md:text-6xl uppercase text-[#111111] leading-[1.28] mb-5">
+              <span class="bg-[#D4FF00] px-2 py-0.5 rounded-md box-decoration-clone">Biznesingizni</span>
+              quramiz
+              va
+              <span class="bg-[#00E5FF] px-2 py-0.5 rounded-md box-decoration-clone">mijoz olib kelamiz</span>
             </h1>
-            <p class="text-base sm:text-lg text-[#2A2824] max-w-2xl leading-relaxed">
+            <p class="text-base sm:text-lg text-[#2A2824] max-w-2xl leading-relaxed font-medium">
               Pearl ADS — bu shunchaki reklama tarmog‘i emas. Biz biznesingiz uchun zamonaviy <strong class="font-bold text-[#111111]">Telegram bot, veb-sayt va Telegram Mini App</strong> ishlab chiqamiz, hosting va texnik boshqaruvni o‘z zimmamizga olamiz hamda o‘z reklama tarmog‘imiz orqali tayyor mijozlar oqimini ulab beramiz.
             </p>
           </div>
 
           <!-- 3-Pillar Ecosystem Summary Box -->
-          <div class="lg:col-span-4 rounded-2xl border-2 border-[#111111] bg-[#EBE4D5] p-5 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-widest text-[#4A4741] mb-3">
+          <div class="lg:col-span-4 rounded-2xl border-2 border-[#111111] bg-[#F6F6F4] p-5 sm:p-6 shadow-[6px_6px_0_#111111] reveal-up delay-100 scroll-observe">
+            <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#4A4741] mb-3.5">
               Bitta oylik obuna ichida:
             </div>
-            <div class="space-y-2.5 text-sm font-semibold text-[#111111]">
+            <div class="space-y-3 text-sm font-semibold text-[#111111]">
               <div class="flex items-center gap-2.5">
-                <i data-lucide="bot" class="w-4 h-4 shrink-0"></i>
+                <span class="w-7 h-7 rounded-lg bg-[#D4FF00] border border-[#111111] flex items-center justify-center shrink-0">
+                  <i data-lucide="bot" class="w-3.5 h-3.5 text-[#111111]"></i>
+                </span>
                 <span>Telegram Bot + Mini App + Veb-sayt</span>
               </div>
               <div class="flex items-center gap-2.5">
-                <i data-lucide="server" class="w-4 h-4 shrink-0"></i>
+                <span class="w-7 h-7 rounded-lg bg-[#00E5FF] border border-[#111111] flex items-center justify-center shrink-0">
+                  <i data-lucide="server" class="w-3.5 h-3.5 text-[#111111]"></i>
+                </span>
                 <span>24/7 Hosting, domen va texnik nazorat</span>
               </div>
               <div class="flex items-center gap-2.5">
-                <i data-lucide="zap" class="w-4 h-4 shrink-0"></i>
+                <span class="w-7 h-7 rounded-lg bg-[#FF5E3A] border border-[#111111] flex items-center justify-center shrink-0">
+                  <i data-lucide="zap" class="w-3.5 h-3.5 text-white"></i>
+                </span>
                 <span>Pearl ADS tarmog‘ida bepul reklama kreditlari</span>
               </div>
             </div>
@@ -643,38 +653,31 @@
            3. THREE PAID TIER CARDS (BASIC, BLAZE, PRO)
            ==================================================================== -->
       <section aria-labelledby="paid-tiers-heading" class="mb-10 sm:mb-12">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-          <h2 id="paid-tiers-heading" class="font-worn-heading text-xl sm:text-2xl uppercase text-[#111111]">
-            Oylik tarif rejalari
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8 reveal-up scroll-observe">
+          <h2 id="paid-tiers-heading" class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
+            <span class="bg-[#D4FF00] px-2 py-0.5 rounded-md box-decoration-clone">VEBSAYT</span>
+            VA
+            <span class="bg-[#00E5FF] px-2 py-0.5 rounded-md box-decoration-clone">MINI APP</span>:
+            OYLIK TARIFLAR
           </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
 
-          <!-- ================================================================
-               TIER 1: BASIC (70,000 UZS / oyiga)
-               ================================================================ -->
-          <article class="editorial-card p-7 sm:p-8 flex flex-col justify-between bg-[#FAF7F0]">
+          <!-- TIER 1: BASIC -->
+          <article class="editorial-card p-7 sm:p-8 flex flex-col justify-between bg-white reveal-up scroll-observe">
             <div>
-              <!-- Title & Tag -->
               <div class="flex items-center justify-between gap-2">
-                <h3 class="font-worn-display text-2xl sm:text-3xl uppercase text-[#111111]">
-                  Basic
-                </h3>
-                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                  START
-                </span>
+                <h3 class="font-worn-display text-2xl sm:text-3xl uppercase text-[#111111]">Basic</h3>
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">START</span>
               </div>
 
-              <!-- Separating line -->
               <hr class="border-t-2 border-[#111111] my-5" />
 
-              <!-- Description -->
               <p class="text-sm text-[#3A3732] leading-relaxed mb-6">
                 Kichik bizneslar va o‘z xizmatlarini onlayn qabul qilishni tez boshlamoqchi bo‘lgan tadbirkorlar uchun tayyor bazaviy yechim.
               </p>
 
-              <!-- Bullet Points -->
               <ul class="space-y-3.5 text-sm font-medium text-[#111111] mb-8">
                 <li class="flex items-start gap-2.5">
                   <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
@@ -695,16 +698,13 @@
               </ul>
             </div>
 
-            <!-- Price & CTA at bottom -->
             <div>
-              <div class="pt-5 border-t-2 border-[#111111]/20 mb-5">
+              <div class="pt-5 border-t border-[#111111]/25 mb-5">
                 <div class="flex items-baseline gap-1.5 flex-wrap">
                   <span class="font-worn-display text-2xl sm:text-3xl text-[#111111]">70,000</span>
-                  <span class="font-mono text-xs font-bold text-[#111111]">UZS / oyiga</span>
+                  <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
                 </div>
-                <p class="font-mono text-[11px] text-[#4A4741] mt-1">
-                  Hosting va boshqaruv narx ichida
-                </p>
+                <p class="font-mono text-[11px] text-[#4A4741] mt-1">Hosting va boshqaruv narx ichida</p>
               </div>
 
               <a
@@ -716,30 +716,20 @@
             </div>
           </article>
 
-          <!-- ================================================================
-               TIER 2: BLAZE (120,000 UZS / oyiga — FEATURED)
-               ================================================================ -->
-          <article class="editorial-card p-7 sm:p-8 flex flex-col justify-between bg-[#EBE4D5] relative">
+          <!-- TIER 2: BLAZE (FEATURED) -->
+          <article class="editorial-card p-7 sm:p-8 flex flex-col justify-between bg-[#F6F6F4] relative reveal-up delay-100 scroll-observe">
             <div>
-              <!-- Title & Tag -->
               <div class="flex items-center justify-between gap-2">
-                <h3 class="font-worn-display text-2xl sm:text-3xl uppercase text-[#111111]">
-                  Blaze
-                </h3>
-                <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#111111] text-[#F5F1E8]">
-                  ENG OMMABOP
-                </span>
+                <h3 class="font-worn-display text-2xl sm:text-3xl uppercase text-[#111111]">Blaze</h3>
+                <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#D4FF00] border border-[#111111] text-[#111111]">ENG OMMABOP</span>
               </div>
 
-              <!-- Separating line -->
               <hr class="border-t-2 border-[#111111] my-5" />
 
-              <!-- Description -->
               <p class="text-sm text-[#2A2824] leading-relaxed mb-6">
                 To‘liq katalogli professional Telegram Mini App va reklama tarmog‘imizda bepul kreditlar bilan savdoni oshirish paketi.
               </p>
 
-              <!-- Bullet Points -->
               <ul class="space-y-3.5 text-sm font-medium text-[#111111] mb-8">
                 <li class="flex items-start gap-2.5">
                   <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
@@ -760,51 +750,38 @@
               </ul>
             </div>
 
-            <!-- Price & CTA at bottom -->
             <div>
-              <div class="pt-5 border-t-2 border-[#111111]/25 mb-5">
+              <div class="pt-5 border-t border-[#111111]/25 mb-5">
                 <div class="flex items-baseline gap-1.5 flex-wrap">
                   <span class="font-worn-display text-2xl sm:text-3xl text-[#111111]">120,000</span>
-                  <span class="font-mono text-xs font-bold text-[#111111]">UZS / oyiga</span>
+                  <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
                 </div>
-                <p class="font-mono text-[11px] text-[#2A2824] mt-1">
-                  + Bepul reklama kreditlari bonusi
-                </p>
+                <p class="font-mono text-[11px] text-[#2A2824] mt-1">+ Bepul reklama kreditlari bonusi</p>
               </div>
 
               <a
                 href="/authentication/?plan=blaze"
-                class="btn-ink w-full py-3.5 px-5 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
+                class="btn-volt w-full py-3.5 px-5 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
               >
                 <span>Blaze ni tanlash</span>
               </a>
             </div>
           </article>
 
-          <!-- ================================================================
-               TIER 3: PRO / SCALE (300,000 – 500,000 UZS / oyiga)
-               ================================================================ -->
-          <article class="editorial-card p-7 sm:p-8 flex flex-col justify-between bg-[#FAF7F0]">
+          <!-- TIER 3: PRO -->
+          <article class="editorial-card p-7 sm:p-8 flex flex-col justify-between bg-white reveal-up delay-200 scroll-observe">
             <div>
-              <!-- Title & Tag -->
               <div class="flex items-center justify-between gap-2">
-                <h3 class="font-worn-display text-2xl sm:text-3xl uppercase text-[#111111]">
-                  Pro
-                </h3>
-                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                  FULL + AI
-                </span>
+                <h3 class="font-worn-display text-2xl sm:text-3xl uppercase text-[#111111]">Pro</h3>
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-[#00E5FF] border border-[#111111] text-[#111111]">FULL + AI</span>
               </div>
 
-              <!-- Separating line -->
               <hr class="border-t-2 border-[#111111] my-5" />
 
-              <!-- Description -->
               <p class="text-sm text-[#3A3732] leading-relaxed mb-6">
                 Keng ko‘lamli bizneslar uchun: professional Mini App, alohida veb-sayt, shaxsiy domen, katta reklama kreditlari va AI avtomatizatsiya.
               </p>
 
-              <!-- Bullet Points -->
               <ul class="space-y-3.5 text-sm font-medium text-[#111111] mb-8">
                 <li class="flex items-start gap-2.5">
                   <span class="w-2 h-2 rounded-full bg-[#111111] mt-1.5 shrink-0"></span>
@@ -825,16 +802,13 @@
               </ul>
             </div>
 
-            <!-- Price & CTA at bottom -->
             <div>
-              <div class="pt-5 border-t-2 border-[#111111]/20 mb-5">
+              <div class="pt-5 border-t border-[#111111]/25 mb-5">
                 <div class="flex items-baseline gap-1.5 flex-wrap">
                   <span class="font-worn-display text-xl sm:text-2xl text-[#111111]">300,000 – 500,000</span>
-                  <span class="font-mono text-xs font-bold text-[#111111]">UZS / oyiga</span>
+                  <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
                 </div>
-                <p class="font-mono text-[11px] text-[#4A4741] mt-1">
-                  Loyiha hajmi va AI moduliga qarab
-                </p>
+                <p class="font-mono text-[11px] text-[#4A4741] mt-1">Loyiha hajmi va AI moduliga qarab</p>
               </div>
 
               <a
@@ -850,55 +824,46 @@
       </section>
 
       <!-- ====================================================================
-           4. FREE TIER FOR EARLY ENTREPRENEURS (WATCH ADS -> EARN AD CREDITS)
+           4. FREE TIER FOR EARLY ENTREPRENEURS
            ==================================================================== -->
-      <section aria-labelledby="free-tier-heading" class="mb-20 sm:mb-28">
-        <div class="editorial-card p-7 sm:p-10 lg:p-12 bg-[#111111] text-[#F5F1E8]">
+      <section aria-labelledby="free-tier-heading" class="mb-20 sm:mb-28 reveal-up scroll-observe">
+        <div class="rounded-[1.75rem] border-2 border-[#111111] bg-[#111111] text-white p-7 sm:p-10 lg:p-12 shadow-[8px_8px_0_#D4FF00]">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            <!-- Left Content -->
-            <div class="lg:col-span-8">
-              <!-- <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#F5F1E8]/40 font-mono text-xs uppercase tracking-widest text-[#DDD3BE] mb-4">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                <span>YOSH TADBIRKORLAR UCHUN MAXSUS</span>
-              </div> -->
 
-              <h2 id="free-tier-heading" class="font-worn-display text-2xl sm:text-4xl uppercase text-[#F5F1E8] leading-tight mb-4">
-                Free Tier: 0 UZS / oyiga
+            <div class="lg:col-span-8">
+              <h2 id="free-tier-heading" class="font-worn-display text-2xl sm:text-4xl uppercase text-white leading-tight mb-4">
+                Free Tier: <span class="text-[#D4FF00]">0 UZS / oyiga</span>
               </h2>
 
-              <p class="text-sm sm:text-base text-[#DDD3BE] leading-relaxed max-w-2xl mb-6">
-                Boshlang‘ich sarmoyangiz yo‘qmi? Muammo emas. Yosh tadbirkorlar platformamizda reklamalarni tomosha qilish orqali <strong class="text-[#F5F1E8]">bepul reklama kreditlari</strong> yig‘ishlari va ularni o‘z bizneslarini targ‘ib qilish uchun sarflashlari mumkin.
+              <p class="text-sm sm:text-base text-[#D4D4D8] leading-relaxed max-w-2xl mb-6">
+                Boshlang‘ich sarmoyangiz yo‘qmi? Muammo emas. Kompaniya hamkorlarimizni reklamalarni tomosha qilish orqali <strong class="text-white">bepul reklama kreditlari</strong> yig‘ing va ularni o‘z biznesingiz reklamasiga sarflashlang.
               </p>
 
-              <!-- 3 Simple Steps -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#F5F1E8]/20">
-                <div>
-                  <span class="font-worn-heading text-sm text-[#F5F1E8]">1. Reklamalarni ko‘ring</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-white/15">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-[#D4FF00] text-[#111111] font-mono text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                  <span class="font-worn-heading text-xs sm:text-sm text-white">Reklamalarni ko‘ring</span>
                 </div>
-                <div>
-                  <span class="font-worn-heading text-sm text-[#F5F1E8]">2. Ad Credits yig‘ing</span>
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-[#FF5E3A] text-white font-mono text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                  <span class="font-worn-heading text-xs sm:text-sm text-white">Ad Credits yig‘ing</span>
                 </div>
-                <div>
-                  <span class="font-worn-heading text-sm text-[#F5F1E8]">3. O‘z biznesingizni reklama qiling</span>
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-[#00E5FF] text-[#111111] font-mono text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+                  <span class="font-worn-heading text-xs sm:text-sm text-white">Biznesingizni reklama qiling</span>
                 </div>
               </div>
             </div>
 
-            <!-- Right CTA Box -->
-            <div class="lg:col-span-4 rounded-2xl border-2 border-[#F5F1E8]/25 bg-[#1E1E1E] p-6 sm:p-7 flex flex-col justify-between">
+            <div class="lg:col-span-4 rounded-2xl border border-white/20 bg-[#1B1B1B] p-6 sm:p-7 flex flex-col justify-between">
               <div class="mb-6">
-                <span class="font-mono text-xs uppercase tracking-wider text-[#DDD3BE] block mb-1">
-                  Oylik to‘lov
-                </span>
-                <div class="font-worn-display text-3xl sm:text-4xl text-[#F5F1E8]">
-                  0 UZS
-                </div>
+                <span class="font-mono text-xs uppercase tracking-wider text-[#D4D4D8] block mb-1">Oylik to‘lov</span>
+                <div class="font-worn-display text-3xl sm:text-4xl text-[#D4FF00]">0 UZS</div>
               </div>
 
               <a
                 href="/authentication/?plan=free"
-                class="w-full py-4 px-6 rounded-full bg-[#F5F1E8] text-[#111111] border-2 border-[#F5F1E8] font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-transparent hover:text-[#F5F1E8] transition-colors"
+                class="btn-volt w-full py-3.5 px-6 rounded-full font-worn-heading text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2"
               >
                 <span>Bepul boshlash</span>
               </a>
@@ -909,278 +874,175 @@
       </section>
 
       <!-- ====================================================================
-           5. FEATURE COMPARISON TABLE
+           5. FEATURE COMPARISON TABLE (PC) + AUTO-SWIPE CARDS (MOBILE)
            ==================================================================== -->
-      <!-- ====================================================================
-          5. FEATURE COMPARISON TABLE (PC) + AUTO-SWIPE CARDS (MOBILE)
-          ==================================================================== -->
-      <section class="border-t-2 border-[#111111] pt-16 sm:pt-20 mb-20 sm:mb-28">
+      <section class="border-t-2 border-[#111111] pt-16 sm:pt-20 mb-20 sm:mb-28 reveal-up scroll-observe">
         <div class="max-w-2xl mb-8 sm:mb-10">
           <h2 class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
-            Tariflar farqi
+            Tariflar <span class="text-[#FF5E3A]">farqi</span>
           </h2>
         </div>
 
-        <!-- PC VIEW: Existing Comparison Table -->
-        <div class="hidden md:block overflow-x-auto rounded-2xl border-2 border-[#111111] bg-[#FAF7F0]">
+        <!-- PC VIEW -->
+        <div class="hidden md:block overflow-x-auto rounded-2xl border-2 border-[#111111] bg-white shadow-[6px_6px_0_#111111]">
           <table class="w-full text-left border-collapse min-w-[680px]">
             <thead>
-              <tr class="border-b-2 border-[#111111] bg-[#EBE4D5]">
+              <tr class="border-b-2 border-[#111111] bg-[#F6F6F4]">
                 <th class="py-4 px-5 font-worn-heading text-xs sm:text-sm uppercase text-[#111111]">Imkoniyatlar</th>
                 <th class="py-4 px-4 font-worn-heading text-xs sm:text-sm uppercase text-[#111111] text-center">Free</th>
                 <th class="py-4 px-4 font-worn-heading text-xs sm:text-sm uppercase text-[#111111] text-center">Basic</th>
-                <th class="py-4 px-4 font-worn-heading text-xs sm:text-sm uppercase text-[#111111] text-center bg-[#111111] text-[#F5F1E8]">Blaze</th>
+                <th class="py-4 px-4 font-worn-heading text-xs sm:text-sm uppercase text-center bg-[#D4FF00] text-[#111111] border-x-2 border-[#111111]">Blaze</th>
                 <th class="py-4 px-4 font-worn-heading text-xs sm:text-sm uppercase text-[#111111] text-center">Pro</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#111111]/20 text-sm">
+            <tbody class="divide-y divide-[#111111]/15 text-sm">
               <tr>
-                <td class="py-4 px-5 font-medium text-[#111111]">Oylik narx</td>
+                <td class="py-4 px-5 font-semibold text-[#111111]">Oylik narx</td>
                 <td class="py-4 px-4 font-mono text-xs font-bold text-center">0 UZS</td>
                 <td class="py-4 px-4 font-mono text-xs font-bold text-center">70,000 UZS</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center bg-[#EBE4D5]/60">120,000 UZS</td>
+                <td class="py-4 px-4 font-mono text-xs font-bold text-center bg-[#D4FF00]/20 border-x-2 border-[#111111]">120,000 UZS</td>
                 <td class="py-4 px-4 font-mono text-xs font-bold text-center">300k–500k UZS</td>
               </tr>
               <tr>
                 <td class="py-4 px-5 font-medium text-[#111111]">Telegram Bot / Bazaviy Web-App + Hosting</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
+                <td class="py-4 px-4 text-center text-[#7D786E]">—</td>
                 <td class="py-4 px-4 text-center font-bold text-[#111111]">✓</td>
-                <td class="py-4 px-4 text-center font-bold text-[#111111] bg-[#EBE4D5]/60">✓</td>
+                <td class="py-4 px-4 text-center font-bold text-[#111111] bg-[#D4FF00]/20 border-x-2 border-[#111111]">✓</td>
                 <td class="py-4 px-4 text-center font-bold text-[#111111]">✓</td>
               </tr>
               <tr>
                 <td class="py-4 px-5 font-medium text-[#111111]">Buyurtmalarni avtomatlashtirish</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
+                <td class="py-4 px-4 text-center text-[#7D786E]">—</td>
                 <td class="py-4 px-4 font-mono text-xs text-center">Bazaviy</td>
-                <td class="py-4 px-4 font-mono text-xs text-center bg-[#EBE4D5]/60">To‘liq</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center">AI (Beta)</td>
+                <td class="py-4 px-4 font-mono text-xs font-bold text-center bg-[#D4FF00]/20 border-x-2 border-[#111111]">To‘liq</td>
+                <td class="py-4 px-4 font-mono text-xs font-bold text-center text-[#0099AD]">AI (Beta)</td>
               </tr>
               <tr>
                 <td class="py-4 px-5 font-medium text-[#111111]">Yuqori sifatli Mini App + Katalog + Admin Panel</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 text-center font-bold text-[#111111] bg-[#EBE4D5]/60">✓</td>
+                <td class="py-4 px-4 text-center text-[#7D786E]">—</td>
+                <td class="py-4 px-4 text-center text-[#7D786E]">—</td>
+                <td class="py-4 px-4 text-center font-bold text-[#111111] bg-[#D4FF00]/20 border-x-2 border-[#111111]">✓</td>
                 <td class="py-4 px-4 text-center font-bold text-[#111111]">✓ (Pro)</td>
               </tr>
               <tr>
                 <td class="py-4 px-5 font-medium text-[#111111]">Alohida Veb-sayt + Shaxsiy Domen va Hosting</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 text-center text-[#78736A] bg-[#EBE4D5]/60">—</td>
+                <td class="py-4 px-4 text-center text-[#7D786E]">—</td>
+                <td class="py-4 px-4 text-center text-[#7D786E]">—</td>
+                <td class="py-4 px-4 text-center text-[#7D786E] bg-[#D4FF00]/20 border-x-2 border-[#111111]">—</td>
                 <td class="py-4 px-4 text-center font-bold text-[#111111]">✓</td>
               </tr>
               <tr>
                 <td class="py-4 px-5 font-medium text-[#111111]">Pearl ADS tarmog‘ida Bepul Reklama Kreditlari</td>
                 <td class="py-4 px-4 font-mono text-xs text-center">Reklama ko‘rib yig‘ish</td>
-                <td class="py-4 px-4 text-center text-[#78736A]">—</td>
-                <td class="py-4 px-4 font-mono text-xs font-bold text-center bg-[#EBE4D5]/60">Bonus kiritilgan</td>
+                <td class="py-4 px-4 text-center text-[#7D786E]">—</td>
+                <td class="py-4 px-4 font-mono text-xs font-bold text-center bg-[#D4FF00]/20 border-x-2 border-[#111111]">Bonus kiritilgan</td>
                 <td class="py-4 px-4 font-mono text-xs font-bold text-center">Katta bonus</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- MOBILE VIEW: 1-Card-Per-Tariff Auto-Advancing Carousel -->
+        <!-- MOBILE VIEW: Auto-Advancing Carousel -->
         <div class="block md:hidden" id="mobile-tariff-carousel">
-          <!-- Top Pill Tabs & Progress Indicators -->
           <div class="grid grid-cols-4 gap-1.5 mb-4" id="tariff-carousel-tabs">
-            <button type="button" data-slide="0" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#111111] text-[#F5F1E8] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
+            <button type="button" data-slide="0" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#111111] text-[#D4FF00] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
               <span>Free</span>
-              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#F5F1E8] tariff-dot-progress"></span>
+              <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#D4FF00] tariff-dot-progress"></span>
             </button>
-            <button type="button" data-slide="1" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#FAF7F0] text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
+            <button type="button" data-slide="1" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-white text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
               <span>Basic</span>
               <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#111111] w-0"></span>
             </button>
-            <button type="button" data-slide="2" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#FAF7F0] text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
+            <button type="button" data-slide="2" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-white text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
               <span>Blaze</span>
               <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#111111] w-0"></span>
             </button>
-            <button type="button" data-slide="3" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-[#FAF7F0] text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
+            <button type="button" data-slide="3" class="tariff-tab-btn relative overflow-hidden py-2.5 px-2 rounded-xl border-2 border-[#111111] bg-white text-[#111111] font-worn-heading text-[11px] uppercase tracking-wider text-center transition-colors">
               <span>Pro</span>
               <span class="tariff-bar absolute bottom-0 left-0 h-[3px] bg-[#111111] w-0"></span>
             </button>
           </div>
 
-          <!-- Swipeable Track -->
           <div id="tariff-track" class="tariff-carousel-track pb-2">
-
             <!-- SLIDE 1: FREE -->
-            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#FAF7F0] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
+            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-white p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
               <div>
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Free</h3>
-                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                    01 / 04
-                  </span>
+                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">01 / 04</span>
                 </div>
-                <div class="mt-2 font-worn-display text-xl text-[#111111]">
-                  0 <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
-                </div>
-
+                <div class="mt-2 font-worn-display text-xl text-[#111111]">0 <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span></div>
                 <hr class="border-t-2 border-[#111111] my-4" />
-
                 <ul class="space-y-3 text-sm">
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Telegram Bot / Bazaviy Web-App + Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Buyurtmalarni avtomatlashtirish</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Yuqori sifatli Mini App + Katalog + Admin Panel</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Bepul Reklama Kreditlari (Reklama ko‘rib yig‘ish)</span>
-                  </li>
+                  <li class="flex items-start gap-2.5 text-[#7D786E]/75"><i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i><span class="line-through">Telegram Bot / Bazaviy Web-App + Hosting</span></li>
+                  <li class="flex items-start gap-2.5 text-[#7D786E]/75"><i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i><span class="line-through">Buyurtmalarni avtomatlashtirish</span></li>
+                  <li class="flex items-start gap-2.5 text-[#7D786E]/75"><i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i><span class="line-through">Yuqori sifatli Mini App + Katalog + Admin Panel</span></li>
+                  <li class="flex items-start gap-2.5 text-[#7D786E]/75"><i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i><span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span></li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Bepul Reklama Kreditlari (Reklama ko‘rib yig‘ish)</span></li>
                 </ul>
               </div>
-
-              <a href="/authentication/?plan=free" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
-                TANLASH
-              </a>
+              <a href="/authentication/?plan=free" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">TANLASH</a>
             </article>
 
             <!-- SLIDE 2: BASIC -->
-            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#FAF7F0] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
+            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-white p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
               <div>
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Basic</h3>
-                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                    02 / 04
-                  </span>
+                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">02 / 04</span>
                 </div>
-                <div class="mt-2 font-worn-display text-xl text-[#111111]">
-                  70,000 <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
-                </div>
-
+                <div class="mt-2 font-worn-display text-xl text-[#111111]">70,000 <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span></div>
                 <hr class="border-t-2 border-[#111111] my-4" />
-
                 <ul class="space-y-3 text-sm">
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Telegram Bot / Bazaviy Web-App + Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Buyurtmalarni avtomatlashtirish (Bazaviy)</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Yuqori sifatli Mini App + Katalog + Admin Panel</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Pearl ADS tarmog‘ida Bepul Reklama Kreditlari</span>
-                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Telegram Bot / Bazaviy Web-App + Hosting</span></li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Buyurtmalarni avtomatlashtirish (Bazaviy)</span></li>
+                  <li class="flex items-start gap-2.5 text-[#7D786E]/75"><i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i><span class="line-through">Yuqori sifatli Mini App + Katalog + Admin Panel</span></li>
+                  <li class="flex items-start gap-2.5 text-[#7D786E]/75"><i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i><span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span></li>
+                  <li class="flex items-start gap-2.5 text-[#7D786E]/75"><i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i><span class="line-through">Pearl ADS tarmog‘ida Bepul Reklama Kreditlari</span></li>
                 </ul>
               </div>
-
-              <a href="/authentication/?plan=basic" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
-                TANLASH
-              </a>
+              <a href="/authentication/?plan=basic" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">TANLASH</a>
             </article>
 
-            <!-- SLIDE 3: BLAZE (FEATURED) -->
-            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#EBE4D5] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
+            <!-- SLIDE 3: BLAZE -->
+            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#F6F6F4] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
               <div>
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Blaze</h3>
-                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#111111] text-[#F5F1E8]">
-                    ENG OMMABOP
-                  </span>
+                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#D4FF00] border border-[#111111] text-[#111111]">ENG OMMABOP</span>
                 </div>
-                <div class="mt-2 font-worn-display text-xl text-[#111111]">
-                  120,000 <span class="font-mono text-xs font-bold text-[#2A2824]">UZS / oyiga</span>
-                </div>
-
+                <div class="mt-2 font-worn-display text-xl text-[#111111]">120,000 <span class="font-mono text-xs font-bold text-[#2A2824]">UZS / oyiga</span></div>
                 <hr class="border-t-2 border-[#111111] my-4" />
-
                 <ul class="space-y-3 text-sm">
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Telegram Bot / Bazaviy Web-App + Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Buyurtmalarni avtomatlashtirish (To‘liq)</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Yuqori sifatli Mini App + Katalog + Admin Panel</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 text-[#78736A]/75">
-                    <i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Bepul Reklama Kreditlari (Bonus kiritilgan)</span>
-                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Telegram Bot / Bazaviy Web-App + Hosting</span></li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Buyurtmalarni avtomatlashtirish (To‘liq)</span></li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Yuqori sifatli Mini App + Katalog + Admin Panel</span></li>
+                  <li class="flex items-start gap-2.5 text-[#7D786E]/75"><i data-lucide="x" class="w-4 h-4 mt-0.5 shrink-0"></i><span class="line-through">Alohida Veb-sayt + Shaxsiy Domen va Hosting</span></li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Bepul Reklama Kreditlari (Bonus kiritilgan)</span></li>
                 </ul>
               </div>
-
-              <a href="/authentication/?plan=blaze" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
-                TANLASH
-              </a>
+              <a href="/authentication/?plan=blaze" class="btn-volt mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">TANLASH</a>
             </article>
 
             <!-- SLIDE 4: PRO -->
-            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-[#FAF7F0] p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
+            <article class="tariff-carousel-slide rounded-2xl border-2 border-[#111111] bg-white p-6 flex flex-col justify-between shadow-[4px_4px_0px_#111111]">
               <div>
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="font-worn-display text-2xl uppercase text-[#111111]">Pro</h3>
-                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#111111] text-[#111111]">
-                    FULL + AI
-                  </span>
+                  <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#00E5FF] border border-[#111111] text-[#111111]">FULL + AI</span>
                 </div>
-                <div class="mt-2 font-worn-display text-xl text-[#111111]">
-                  300k–500k <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span>
-                </div>
-
+                <div class="mt-2 font-worn-display text-xl text-[#111111]">300k–500k <span class="font-mono text-xs font-bold text-[#4A4741]">UZS / oyiga</span></div>
                 <hr class="border-t-2 border-[#111111] my-4" />
-
                 <ul class="space-y-3 text-sm">
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Telegram Bot / Bazaviy Web-App + Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Buyurtmalarni avtomatlashtirish — <strong>AI (Beta)</strong></span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Yuqori sifatli Mini App (Pro) + Katalog + Admin Panel</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Alohida Veb-sayt + Shaxsiy Domen va Hosting</span>
-                  </li>
-                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]">
-                    <i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                    <span>Bepul Reklama Kreditlari (Katta bonus)</span>
-                  </li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Telegram Bot / Bazaviy Web-App + Hosting</span></li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Buyurtmalarni avtomatlashtirish — <strong>AI (Beta)</strong></span></li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Yuqori sifatli Mini App (Pro) + Katalog + Admin Panel</span></li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Alohida Veb-sayt + Shaxsiy Domen va Hosting</span></li>
+                  <li class="flex items-start gap-2.5 font-semibold text-[#111111]"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Bepul Reklama Kreditlari (Katta bonus)</span></li>
                 </ul>
               </div>
-
-              <a href="/authentication/?plan=pro" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">
-                TANLASH
-              </a>
+              <a href="/authentication/?plan=pro" class="btn-ink mt-6 w-full py-3 rounded-full font-worn-heading text-xs uppercase tracking-wider text-center block">TANLASH</a>
             </article>
-
           </div>
         </div>
       </section>
@@ -1188,16 +1050,15 @@
       <!-- ====================================================================
            6. FAQ SECTION
            ==================================================================== -->
-      <section class="border-t-2 border-[#111111] pt-16 sm:pt-20">
+      <section class="border-t-2 border-[#111111] pt-16 sm:pt-20 reveal-up scroll-observe">
         <div class="max-w-2xl mb-10">
-          <!-- <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#4A4741] mb-2">03 / Ko‘p beriladigan savollar</p> -->
           <h2 class="font-worn-display text-2xl sm:text-4xl uppercase text-[#111111] leading-tight">
             Savol va javoblar
           </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="faq-item p-6 sm:p-7">
+          <div class="faq-item p-6 sm:p-7 bg-[#F6F6F4]">
             <h3 class="font-worn-heading text-base sm:text-lg text-[#111111] mb-2.5">
               Hosting va texnik boshqaruv uchun alohida to‘lanadimi?
             </h3>
@@ -1206,7 +1067,7 @@
             </p>
           </div>
 
-          <div class="faq-item p-6 sm:p-7">
+          <div class="faq-item p-6 sm:p-7 bg-white">
             <h3 class="font-worn-heading text-base sm:text-lg text-[#111111] mb-2.5">
               Bepul reklama kreditlari qanday ishlaydi?
             </h3>
@@ -1215,7 +1076,7 @@
             </p>
           </div>
 
-          <div class="faq-item p-6 sm:p-7">
+          <div class="faq-item p-6 sm:p-7 bg-white">
             <h3 class="font-worn-heading text-base sm:text-lg text-[#111111] mb-2.5">
               Pro tarifidagi AI Avtomatizatsiya (Beta) nima qiladi?
             </h3>
@@ -1224,7 +1085,7 @@
             </p>
           </div>
 
-          <div class="faq-item p-6 sm:p-7">
+          <div class="faq-item p-6 sm:p-7 bg-[#F6F6F4]">
             <h3 class="font-worn-heading text-base sm:text-lg text-[#111111] mb-2.5">
               Keyinchalik tarifni yuqoriroq rejaga o‘tkazish mumkinmi?
             </h3>
@@ -1241,89 +1102,101 @@
   <!-- ========================================================================
        7. FOOTER (Exact Match with Main Landing Page)
        ======================================================================== -->
-  <footer class="bg-[#111111] text-[#F5F1E8] border-t-2 border-[#111111]">
-    
-    <!-- Key Regional Metrics Strip -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-b border-[#F5F1E8]/15">
+  <footer class="bg-[#111111] text-white border-t border-white/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-b border-white/15">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
         <div>
-          <p class="font-worn-display text-2xl sm:text-4xl text-[#F5F1E8] mb-1.5">35M+</p>
-          <p class="font-mono text-xs text-[#DDD3BE]">Markaziy Osiyo auditoriyasi</p>
+          <p class="font-worn-display text-2xl sm:text-4xl text-[#D4FF00] mb-1.5">35M+</p>
+          <p class="font-mono text-xs text-[#D4D4D8]">Markaziy Osiyo auditoriyasi</p>
         </div>
         <div>
-          <p class="font-worn-display text-2xl sm:text-4xl text-[#F5F1E8] mb-1.5">BOT & APP</p>
-          <p class="font-mono text-xs text-[#DDD3BE]">Tayyor raqamli infratuzilma</p>
+          <p class="font-worn-display text-2xl sm:text-4xl text-white mb-1.5">BOT & APP</p>
+          <p class="font-mono text-xs text-[#D4D4D8]">Tayyor raqamli infratuzilma</p>
         </div>
         <div>
-          <p class="font-worn-display text-2xl sm:text-4xl text-[#F5F1E8] mb-1.5">UZ / RU / EN</p>
-          <p class="font-mono text-xs text-[#DDD3BE]">To‘liq ko‘p tilli ekotizim</p>
+          <p class="font-worn-display text-2xl sm:text-4xl text-[#00E5FF] mb-1.5">UZ / RU / EN</p>
+          <p class="font-mono text-xs text-[#D4D4D8]">To‘liq ko‘p tilli ekotizim</p>
         </div>
         <div>
-          <p class="font-worn-display text-2xl sm:text-4xl text-[#F5F1E8] mb-1.5">2026</p>
-          <p class="font-mono text-xs text-[#DDD3BE]">Akselerator bosqichi</p>
+          <p class="font-worn-display text-2xl sm:text-4xl text-[#FF5E3A] mb-1.5">2026</p>
+          <p class="font-mono text-xs text-[#D4D4D8]">Akselerator bosqichi</p>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Brand & Copyright Bar -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-        
         <div class="flex items-center gap-3">
           <img
             src="/logo.webp"
             alt="Pearl ADS Logotipi"
             class="h-8 w-8 object-contain brightness-0 invert"
-            onerror="this.onerror=null; this.src='https://placehold.co/96x96/F5F1E8/111111?text=P';"
+            onerror="this.onerror=null; this.src='https://placehold.co/96x96/FFFFFF/111111?text=P';"
           />
-          <span class="font-worn-heading text-xl tracking-tight text-[#F5F1E8]">
-            Pearl ADS
-          </span>
+          <span class="font-worn-heading text-xl tracking-tight text-white">Pearl ADS</span>
         </div>
 
-        <p class="text-xs text-[#DDD3BE] text-center md:text-left max-w-md leading-relaxed">
+        <p class="text-xs text-[#D4D4D8] text-center md:text-left max-w-md leading-relaxed">
           Markaziy Osiyo va O‘zbekiston mahalliy bizneslari uchun Telegram bot, Mini App, veb-sayt va AdTech ekotizimi.
         </p>
 
-        <!-- Mobile-only Legal Links -->
-        <nav aria-label="Huquqiy havolalar" class="flex sm:hidden items-center justify-center gap-4 text-xs font-medium text-[#F5F1E8]">
-          <a href="/privacy/" class="underline underline-offset-4 decoration-[#F5F1E8]/40 hover:decoration-[#F5F1E8] transition-colors">
-            Maxfiylik siyosati
-          </a>
-          <span class="w-1 h-1 rounded-full bg-[#F5F1E8]/40" aria-hidden="true"></span>
-          <a href="/terms/" class="underline underline-offset-4 decoration-[#F5F1E8]/40 hover:decoration-[#F5F1E8] transition-colors">
-            Foydalanish shartlari
-          </a>
+        <nav aria-label="Huquqiy havolalar" class="flex sm:hidden items-center justify-center gap-4 text-xs font-medium text-white">
+          <a href="/about/" class="underline underline-offset-4 decoration-white/40 hover:decoration-white">Biz haqimizda</a>
+          <span class="w-1 h-1 rounded-full bg-white/40"></span>
+          <a href="/privacy/" class="underline underline-offset-4 decoration-white/40 hover:decoration-white">Maxfiylik siyosati</a>
+          <span class="w-1 h-1 rounded-full bg-white/40"></span>
+          <a href="/terms/" class="underline underline-offset-4 decoration-white/40 hover:decoration-white">Foydalanish shartlari</a>
         </nav>
 
-        <div class="text-xs font-mono text-[#DDD3BE] text-center md:text-right">
-          <p>Mehribon va Rahmli Alloh nomi bilan</p>
-          <p class="mt-1 text-[#7D786E]">© 2026 Pearl ADS. Barcha huquqlar himoyalangan.</p>
+        <div class="text-xs font-mono text-[#D4D4D8] text-center md:text-right">
+          <p>Halollik Foydadan Ustundir!</p>
+          <p class="mt-1 text-[#A1A1AA]">© 2026 Pearl ADS. Barcha huquqlar himoyalangan.</p>
         </div>
-
       </div>
     </div>
-
   </footer>
 
   <!-- ========================================================================
-       SCRIPTS: Icons & Scroll-Triggered Navbar Animation
+       SCRIPTS
        ======================================================================== -->
   <script>
     lucide.createIcons();
 
+    // Smooth rAF-throttled Header scroll state + scaleX Scroll Progress Bar
     const mainHeader = document.getElementById('main-header');
-    function handleHeaderScroll() {
-      if (window.scrollY > 36) {
-        mainHeader.classList.add('is-scrolled');
-      } else {
-        mainHeader.classList.remove('is-scrolled');
-      }
-    }
-    window.addEventListener('scroll', handleHeaderScroll, { passive: true });
-    handleHeaderScroll();
+    const scrollProgress = document.getElementById('scroll-progress');
+    let scrollTicking = false;
 
-    // Mobile Tariff Comparison Auto-Carousel (5s per card, pauses while swiping/touching)
+    function updateHeaderOnScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      if (scrollProgress) scrollProgress.style.transform = `scaleX(${ratio})`;
+      mainHeader.classList.toggle('is-scrolled', scrollTop > 36);
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateHeaderOnScroll);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    updateHeaderOnScroll();
+
+    // Scroll Appear Observer
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.scroll-observe').forEach(el => scrollObserver.observe(el));
+
+    // Mobile Tariff Comparison Auto-Carousel
     (function initMobileTariffCarousel() {
       const track = document.getElementById('tariff-track');
       const tabBtns = document.querySelectorAll('.tariff-tab-btn');
@@ -1339,23 +1212,23 @@
         tabBtns.forEach((btn, i) => {
           const bar = btn.querySelector('.tariff-bar');
           if (i === index) {
-            btn.classList.remove('bg-[#FAF7F0]', 'text-[#111111]');
-            btn.classList.add('bg-[#111111]', 'text-[#F5F1E8]');
+            btn.classList.remove('bg-white', 'text-[#111111]');
+            btn.classList.add('bg-[#111111]', 'text-[#D4FF00]');
             bar.classList.remove('w-0', 'bg-[#111111]', 'tariff-dot-progress');
-            bar.classList.add('bg-[#F5F1E8]');
-            void bar.offsetWidth; // restart 5s progress animation
+            bar.classList.add('bg-[#D4FF00]');
+            void bar.offsetWidth;
             if (!isInteracting) bar.classList.add('tariff-dot-progress');
           } else {
-            btn.classList.remove('bg-[#111111]', 'text-[#F5F1E8]');
-            btn.classList.add('bg-[#FAF7F0]', 'text-[#111111]');
-            bar.classList.remove('tariff-dot-progress', 'bg-[#F5F1E8]');
+            btn.classList.remove('bg-[#111111]', 'text-[#D4FF00]');
+            btn.classList.add('bg-white', 'text-[#111111]');
+            bar.classList.remove('tariff-dot-progress', 'bg-[#D4FF00]');
             bar.classList.add('w-0', 'bg-[#111111]');
           }
         });
       }
 
       function goToSlide(index) {
-        const slideWidth = track.clientWidth + 16; // card width + 1rem gap
+        const slideWidth = track.clientWidth + 16;
         track.scrollTo({ left: index * slideWidth, behavior: 'smooth' });
         updateActiveTab(index);
       }
@@ -1376,7 +1249,6 @@
         }
       }
 
-      // Click tab pill to jump directly
       tabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.slide);
@@ -1385,7 +1257,6 @@
         });
       });
 
-      // Sync active tab when user swipes manually
       let scrollTimeout;
       track.addEventListener('scroll', () => {
         clearTimeout(scrollTimeout);
@@ -1398,7 +1269,6 @@
         }, 90);
       }, { passive: true });
 
-      // Pause auto-advance while user is touching/swiping, resume after release
       track.addEventListener('touchstart', () => {
         isInteracting = true;
         stopAutoPlay();
